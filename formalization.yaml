@@ -1,9 +1,10 @@
-# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: v0.4
 project:
-  name: Sharp logarithmic bounds and oscillations in a dyadic product series
-  description: The best additive constant in a logarithmic lower bound for a dyadic product series,
-    the strict margin, the two limiting extrema and the oscillating first correction.
+  name: Sharp bounds and oscillations in a dyadic product series
+  description: The dyadic product series converges for every integer exponent, with an explicit
+    lower bound. For positive integers, the sum has a best additive constant above the base-two
+    logarithm and a strict extra margin for each positive integer. The offset fails to converge.
+    The formalization encloses its lower and upper limits in rational intervals of width 10⁻²⁰.
   authors:
     - Chen Yanxi
   license: Apache-2.0
@@ -13,12 +14,12 @@ sources:
   - title: Sharp logarithmic bounds and oscillations in a dyadic product series
     authors:
       - Chen Yanxi
-    id: output/pdf/DyadicSeries.pdf
+    id: https://github.com/yxchen-leo/dyadic-series/blob/b7b3dd608f2795f9f49417e8384cd5c73475f283/output/pdf/DyadicSeries.pdf
     type: paper
     relationship: formalizes
     location: Theorem 1.1, the formalized assertions, and the lower margin of Proposition 3.2
-    note: Companion manuscript, version 1.0.0, outside the software license. The alignment records
-      the limits of the formalization.
+    note: Companion paper, version 1.0.0, developed alongside the proof. The alignment below identifies
+      the statements and the limits of the formalization.
   - title: Useful lower bound on an infinite sum
     authors:
       - Hedonist
@@ -52,7 +53,7 @@ related_formalizations:
   - id: https://github.com/yxchen-leo/open-math-agents/tree/1e0b00a27e579d9b6144ba2142f3ad33ee980043/research/mo-94143
     relationship: builds-on
     note: Earlier independent Lean sources for the same problem. This edition reorganizes the proof,
-      updates the toolchain and adds comparisons with the paper. See docs/contributions.md.
+      updates the toolchain and adds comparisons with the paper. See the README for attribution.
 classification:
   arxiv:
     - math.CA
@@ -69,7 +70,7 @@ automation:
       tool_setup: Lean 4.35.0, Mathlib, Lake.Check, leanchecker, Python and TeX. Earlier work retains
         separate credit.
   notes: OpenAI Codex (GPT-6) was used extensively in the research, proof development, formalization,
-    computation, verification and writing. See docs/contributions.md for attribution.
+    computation, verification and writing. See the README for attribution.
 status:
   scope: Summability and a lower bound for all integer parameters. For positive integers the formal
     proof gives a sharp constant, a strict margin, subsequential limits, nonconvergence and enclosures
@@ -228,5 +229,3 @@ alignment:
 acknowledgements: Hedonist asked the question. fedja suggested the base-two logarithm. sturdy4days
   gave general bounds in the earlier problem discussion. The periodic profile is related to probabilistic
   counting by Flajolet and Martin.
-repository:
-  role: substantive-development

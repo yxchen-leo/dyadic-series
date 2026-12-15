@@ -1,50 +1,61 @@
-# Sharp logarithmic bounds and oscillations in a dyadic product series
+# Sharp bounds and oscillations in a dyadic product series
 
-**Chen Yanxi** · Manuscript dated 16 December 2026 · 8 pages
-
-[Read the paper](output/pdf/DyadicSeries.pdf) · [TeX](paper/main.tex) · [Theorem map](docs/theorem-map.md) · [Lean proofs](lean/Solution.lean) · [Verification record](verification/README.md)
+[Companion paper, v1.0.0](https://github.com/yxchen-leo/dyadic-series/blob/b7b3dd608f2795f9f49417e8384cd5c73475f283/output/pdf/DyadicSeries.pdf) · [Statement map](formalization.yaml) · [Challenge](lean/Challenge.lean) · [Solution](lean/Solution.lean)
 
 For an integer $s$, let
-
 $$
 S(s)=\sum_{k\ge0}\prod_{j=1}^k (1-(1-2^{-j})^s).
 $$
-
 For every positive integer $s$, the difference $S(s)-\log_2 s$ is strictly larger than $c+1/(10s)$, where $c=0.62949466975834344088\ldots$ is the best additive constant. The offset oscillates. The paper determines its two limiting extrema and gives a periodic first correction.
 
-[Original question, MO94143](https://mathoverflow.net/questions/94143/useful-lower-bound-on-an-infinite-sum) · [Proof outline](docs/proof-outline.md) · [History](HISTORY.md)
-
-## Formal proof and scope
+## Scope
 
 Summability and a lower bound for all integer parameters. For positive integers the formal proof gives a sharp constant, a strict margin, subsequential limits, nonconvergence and enclosures of width 10⁻²⁰ for the limit inferior and superior.
 
 The original benchmark considered s = 1. The project addresses the general MathOverflow question. Lean uses the upper error bound 1032/s. The paper gives 26/s, states the full interval of limit points and analyzes the first correction. The Hermite computation uses a different subdivision from the formal proof.
 
-The [Lean guide](lean/README.md) explains the separation between the [independent statements](lean/Challenge.lean) and their solutions. The [machine-readable map](formalization.yaml) records 4 main targets and 18 additional audited declarations. The proof modules contain no placeholders.
+## Reading the independent statements
 
-The paper computation covers 173 dyadic subintervals, checks the two witnesses and proves distinct correction values at phases 1 and 3/2. The formal proof performs its own 131-leaf comparison.
+The [Comparator configuration](lean/comparator.json) selects the following results, in this order.
 
-The question includes all integers. The value s = 1 in the earlier platform statement is just one example. The discussion contains prior logarithmic estimates. This paper concentrates on the sharp offset and the periodic correction.
+The positive-parameter comparisons use functions on the natural numbers. Their limits are taken along the natural numbers at infinity.
 
-## Reproduce the results
+- `DyadicSeriesClaim.all_integers`. The series is summable for every integer $s$, including zero and negative exponents. The factors have bases $1-2^{-j}>0$ and the empty product is one. For $s>0$ the lower bound here is $\log_2 s+1/2$. For $s\le0$ it is $1-4^{|s|}\sinh(|s|)$. At $s=0$ the sum is one.
 
-With Git, Python 3.10 or later, elan and either Tectonic or XeLaTeX, run the following from the repository root.
+- `DyadicSeriesClaim.best`. The natural-number version `series` is the sum above, and `offset` subtracts $\log s/\log 2$. Its lower limit at infinity is the greatest admissible constant in the uniform lower bound on $s\ge1$. The value of the totalized logarithm at zero plays no role.
+
+- `DyadicSeriesClaim.improved`. For each positive integer the offset is strictly greater than its lower limit plus $1/(10s)$.
+
+- `DyadicSeriesClaim.fluctuation`. Put $a=0.62949466975834344088$ and $b=0.62951249321033706246$. The lower limit lies in $(a,a+10^{-20})$ and the upper limit in $(b,b+10^{-20})$. In particular, the sequence converges to no real number.
+
+The challenge states 4 proof obligations. Its placeholders are intentional. The solution imports the proof modules separately. Only `propext`, `Classical.choice` and `Quot.sound` are permitted. They express propositional extensionality, classical choice and soundness of quotients. The [statement map](formalization.yaml) records the correspondence with the paper, assumptions and items outside the formal proof.
+
+## Verification
+
+Use Lean 4.35.0 with the checked-in Lake manifest. Run the following from the directory containing `lakefile.toml`.
 
 ```sh
-cd lean
 lake exe cache get
-cd ..
-python scripts/verify_all.py
+lake build Solution
+lake build Challenge
 ```
 
-To run just the exact computations, use `python scripts/check_computations.py`. For individual checks, an offline Mathlib checkout or the source package, see the [reproduction guide](docs/reproducibility.md). A PDF build leaves the checked-in manuscript unchanged.
+## Sources and contributions
 
-## Attribution and citation
+[Original question or sequence](https://mathoverflow.net/questions/94143/useful-lower-bound-on-an-infinite-sum) · [Earlier public record](https://github.com/lefttosolve2/open-math-agents/issues/162214#issuecomment-7689097047)
 
-This manuscript and its accompanying formalization used OpenAI Codex (GPT-6) extensively. [Contributions and sources](docs/contributions.md) describes the roles of earlier contributors, the source history and AI assistance. This repository makes no claim of priority or peer review.
+Hedonist asked the question. fedja suggested the base-two logarithm. sturdy4days gave general bounds in the earlier problem discussion. The periodic profile is related to probabilistic counting by Flajolet and Martin.
 
-For the paper use the [BibTeX entry](citation.bib). The [citation file](CITATION.cff) also identifies the software version. [History](HISTORY.md) records the changes in this edition.
+The probabilistic interpretation of the exponential comparison series goes back to [Flajolet and Martin](https://doi.org/10.1016/0022-0000(85)90041-8). [Flajolet, Gourdon and Dumas](https://doi.org/10.1016/0304-3975(95)00002-E) give background on harmonic sums. The question here is the best uniform offset for the original integer products and the size of their small oscillation.
 
-## Rights
+The repository separates the initial estimate, the extension to all integers, the profile and the rigorous extrema. The accompanying paper also analyzes the next periodic term and provides an independent Hermite computation.
 
-The software, including the Lean code, computations, verification scripts and workflow, is distributed under the [Apache License, Version 2.0](LICENSE). The manuscript, its TeX sources and the PDF are © 2026 Chen Yanxi. **All rights reserved for the manuscript.** See [NOTICE](NOTICE) for the boundary and the upstream notices.
+The linked paper and the code in this repository were developed together. The code reorganizes and extends the earlier development in the same account. It retains the external contributions and ports the earlier work to the stated toolchain. Priority for the result as a whole has not been established.
+
+See also the [earlier standalone formalization](https://github.com/yxchen-leo/open-math-agents/tree/1e0b00a27e579d9b6144ba2142f3ad33ee980043/research/mo-94143) and the [detailed attribution](https://github.com/yxchen-leo/dyadic-series/blob/b7b3dd608f2795f9f49417e8384cd5c73475f283/docs/contributions.md).
+
+OpenAI Codex (GPT-6) was used extensively in the research, proof development, formalization, computation, verification and writing. The human author and responsible maintainer is Chen Yanxi. The reported checking comprised machine verification and a Codex review of the statements against the manuscript. No independent human review or endorsement is claimed.
+
+## License
+
+The files in this snapshot are distributed under [Apache-2.0](LICENSE). See the [notice](NOTICE) and the [upstream notice](lean/UPSTREAM-NOTICE.txt). The separately linked paper is outside this distribution.
