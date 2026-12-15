@@ -1,0 +1,14 @@
+# Version history
+
+## 1.0.0 · 16 December 2026
+
+First repository edition of *Sharp logarithmic bounds and oscillations in a dyadic product series*.
+
+- Included the article, its TeX sources, bibliography and PDF.
+- Reorganized the [standalone version](https://github.com/yxchen-leo/open-math-agents/tree/1e0b00a27e579d9b6144ba2142f3ad33ee980043/research/mo-94143) for Lean 4.35.0 with pinned Mathlib dependencies.
+- Separated 4 independently stated proof obligations from the proofs. The [theorem map](docs/theorem-map.md) locates 22 audited declarations.
+- Added reproducible computations, source packaging, theorem comparison, kernel replay and a GitHub workflow.
+
+The repository separates the initial estimate, the extension to all integers, the profile and the rigorous extrema. The accompanying paper also analyzes the next periodic term and provides an independent Hermite computation.
+
+See the [earlier statement discussion](https://github.com/lefttosolve2/open-math-agents/issues/162214#issuecomment-7689097047) and the [record of contributions](docs/contributions.md).

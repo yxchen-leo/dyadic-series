@@ -1,0 +1,31 @@
+# yaml-language-server: $schema=https://citation-file-format.github.io/1.2.0/schema.json
+cff-version: 1.2.0
+message: Cite the manuscript for the mathematical results. Cite this software version for the Lean
+  proofs and computations. See NOTICE for attribution and license scope.
+title: Sharp logarithmic bounds and oscillations in a dyadic product series (Lean sources and replication
+  material)
+authors:
+  - family-names: Chen
+    given-names: Yanxi
+type: software
+version: 1.0.0
+abstract: The best additive constant in a logarithmic lower bound for a dyadic product series, the
+  strict margin, the two limiting extrema and the oscillating first correction.
+keywords:
+  - infinite products
+  - dyadic series
+  - logarithmic oscillation
+  - sharp constant
+  - Lean 4
+preferred-citation:
+  type: unpublished
+  title: Sharp logarithmic bounds and oscillations in a dyadic product series
+  authors:
+    - family-names: Chen
+      given-names: Yanxi
+  year: 2026
+  notes: Manuscript, 16 December 2026, version 1.0.0. All rights reserved.
+  url: https://github.com/yxchen-leo/dyadic-series/blob/v1.0.0/output/pdf/DyadicSeries.pdf
+license: Apache-2.0
+repository-code: https://github.com/yxchen-leo/dyadic-series
+date-released: '2026-12-16'

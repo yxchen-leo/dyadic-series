@@ -1,0 +1,16 @@
+\section{Formal verification and provenance}\label{s:lean}
+
+The \href{https://github.com/yxchen-leo/dyadic-series}{source repository} contains two independent ways to reproduce the numerical claims. The Hermite calculation above uses only integer operations. The Lean~4 proof works directly with \eqref{eq:double} and does not read this output.
+
+\subsection*{How the formal calculation covers an interval}
+The module \tx{ProfileDigits.lean} writes $x=c+rz$ on each subinterval, with $c$ its midpoint, $r$ its radius and $|z|\le1$. It uses $F(x)=F(64x)$ with $0\le R(64x)<10^{-24}$. For the last estimate, $2^h64x\ge64+2h$ and $1+2^h64x\le129\cdot 2^h$ give a geometric bound $2\cdot129/(2.7)^{64}$. Starting at $u=x/2^{14}$, it encloses $1\le B(u)\le1+1/8192$ and uses 20 iterations of
+\[
+ (E,B)\longmapsto (E^2,1+(1-E)B),\qquad E=\ee^{-u}.
+\]
+The program carries polynomials of degree three in the same variable $z$ and puts all higher terms into $z^4$ times a bounded remainder. It propagates these bounds by proved arithmetic rules with rounding on a grid of mesh $10^{-50}$. A proof by induction checks the cover represented by a binary tree. It has 131 leaves and reaches depth 28. The kernel also verifies two rational witnesses. In this calculation they are the displayed decimal numbers before dyadic rounding.
+
+\subsection*{Scope}
+The four statements compared with the independent Lean specification give an all-integer bound and summability, optimality of the limiting lower constant, \eqref{eq:margin}, both enclosures in \eqref{eq:values} and nonconvergence. The formal development also proves the subsequence formula, continuity on $[1,2]$ and the formulas for both extrema. The interval of limit points follows by the intermediate value theorem. Its formulation as a whole, the upper bound $26/s$ in Proposition~\ref{p:margin}, Theorem~\ref{t:expansion} and Corollary~\ref{c:two} are paper results. The formal proof uses the sufficient upper bound $1032/s$ and establishes the same strict lower margin.
+
+\subsection*{Attribution and computational assistance}
+The original question~\cite{problem} concerns arbitrary integers. A formal benchmark recorded only its example $s=1$. In the discussion~\cite{discussion}, sturdy4days reported bounds for general parameters before the work in~\cite{formal}. We make no priority claim for a logarithmic lower bound. OpenAI Codex (GPT-6) was used extensively for research, proof development, Lean formalization, calculation, verification and writing.

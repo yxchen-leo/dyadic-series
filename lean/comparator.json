@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "DyadicSeriesClaim.all_integers",
+    "DyadicSeriesClaim.best",
+    "DyadicSeriesClaim.improved",
+    "DyadicSeriesClaim.fluctuation"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

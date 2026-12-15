@@ -1,0 +1,232 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Sharp logarithmic bounds and oscillations in a dyadic product series
+  description: The best additive constant in a logarithmic lower bound for a dyadic product series,
+    the strict margin, the two limiting extrema and the oscillating first correction.
+  authors:
+    - Chen Yanxi
+  license: Apache-2.0
+  responsible_maintainers:
+    - Chen Yanxi
+sources:
+  - title: Sharp logarithmic bounds and oscillations in a dyadic product series
+    authors:
+      - Chen Yanxi
+    id: output/pdf/DyadicSeries.pdf
+    type: paper
+    relationship: formalizes
+    location: Theorem 1.1, the formalized assertions, and the lower margin of Proposition 3.2
+    note: Companion manuscript, version 1.0.0, outside the software license. The alignment records
+      the limits of the formalization.
+  - title: Useful lower bound on an infinite sum
+    authors:
+      - Hedonist
+    id: https://mathoverflow.net/questions/94143/useful-lower-bound-on-an-infinite-sum
+    type: web discussion
+    relationship: adapts
+    note: The question includes all integers. The value s = 1 in the earlier platform statement
+      is just one example. The discussion contains prior logarithmic estimates. This paper concentrates
+      on the sharp offset and the periodic correction.
+  - title: Probabilistic counting algorithms for data base applications
+    id: https://doi.org/10.1016/0022-0000(85)90041-8
+    type: paper
+    location: Probabilistic counting and the first empty position
+    authors:
+      - Philippe Flajolet
+      - G. Nigel Martin
+    relationship: background
+  - title: 'Mellin transforms and asymptotics: Harmonic sums'
+    id: https://doi.org/10.1016/0304-3975(95)00002-E
+    type: paper
+    location: Background on sums over geometric scales
+    authors:
+      - Philippe Flajolet
+      - Xavier Gourdon
+      - Philippe Dumas
+    relationship: background
+related_formalizations:
+  - id: https://github.com/lefttosolve2/open-math-agents/issues/162214#issuecomment-7689097047
+    relationship: builds-on
+    note: Full-parameter answer in the benchmark discussion.
+  - id: https://github.com/yxchen-leo/open-math-agents/tree/1e0b00a27e579d9b6144ba2142f3ad33ee980043/research/mo-94143
+    relationship: builds-on
+    note: Earlier independent Lean sources for the same problem. This edition reorganizes the proof,
+      updates the toolchain and adds comparisons with the paper. See docs/contributions.md.
+classification:
+  arxiv:
+    - math.CA
+  msc2020:
+    - 26D15
+    - 40A05
+    - 41A60
+automation:
+  methods:
+    - method: agent
+      framework: OpenAI Codex
+      models:
+        - GPT-6
+      tool_setup: Lean 4.35.0, Mathlib, Lake.Check, leanchecker, Python and TeX. Earlier work retains
+        separate credit.
+  notes: OpenAI Codex (GPT-6) was used extensively in the research, proof development, formalization,
+    computation, verification and writing. See docs/contributions.md for attribution.
+status:
+  scope: Summability and a lower bound for all integer parameters. For positive integers the formal
+    proof gives a sharp constant, a strict margin, subsequential limits, nonconvergence and enclosures
+    of width 10⁻²⁰ for the limit inferior and superior. The 4 placeholders in the independent challenge
+    are outside the solution import graph.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+  main_results:
+    - declaration: DyadicSeriesClaim.all_integers
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: DyadicSeriesClaim.best
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: DyadicSeriesClaim.improved
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+    - declaration: DyadicSeriesClaim.fluctuation
+      file: lean/Solution.lean
+      sorry_count: 0
+      axioms:
+        - propext
+        - Classical.choice
+        - Quot.sound
+fidelity:
+  divergences: The original benchmark considered s = 1. The project addresses the general MathOverflow
+    question. Lean uses the upper error bound 1032/s. The paper gives 26/s, states the full interval
+    of limit points and analyzes the first correction. The Hermite computation uses a different
+    subdivision from the formal proof.
+review:
+  status: agent-reviewed
+  notes: Codex checked the formal declarations and correspondence to the manuscript. No independent
+    peer review or priority determination is asserted.
+alignment:
+  challenge: lean/Challenge.lean
+  solution: lean/Solution.lean
+  comparator: lean/comparator.json
+  statements:
+    - source: Theorem 1.1, integer convergence and a lower estimate
+      lean: DyadicSeriesClaim.all_integers
+      module: lean/Solution.lean
+      status: proved
+    - source: Theorem 1.1, the largest uniform constant
+      lean: DyadicSeriesClaim.best
+      module: lean/Solution.lean
+      status: proved
+    - source: Theorem 1.1, improvement by the strict inverse-size margin
+      lean: DyadicSeriesClaim.improved
+      module: lean/Solution.lean
+      status: proved
+    - source: Theorem 1.1, both numerical enclosures and nonconvergence
+      lean: DyadicSeriesClaim.fluctuation
+      module: lean/Solution.lean
+      status: proved
+    - source: Section 1, initial logarithmic bound for positive integers
+      lean: MO94143.mo94143
+      module: lean/DyadicSeries/Series.lean
+      status: proved
+    - source: Theorem 1.1, summability and the piecewise integer bound
+      lean: MO94143.all_integers
+      module: lean/DyadicSeries/AllIntegers.lean
+      status: proved
+    - source: Section 3, negative integer exponents
+      lean: MO94143.negative_exponents
+      module: lean/DyadicSeries/AllIntegers.lean
+      status: proved
+    - source: Section 3, evaluation at zero
+      lean: MO94143.zero_exponent
+      module: lean/DyadicSeries/AllIntegers.lean
+      status: proved
+    - source: Section 2, doubling formula
+      lean: MO94143.Dyadic.doubling
+      module: lean/DyadicSeries/DyadicProfile.lean
+      status: proved
+    - source: Section 2, continuity of the profile on the phase interval
+      lean: MO94143.Dyadic.F_cont
+      module: lean/DyadicSeries/DyadicProfile.lean
+      status: proved
+    - source: Section 3, limit along a prescribed phase
+      lean: MO94143.Dyadic.subsequence
+      module: lean/DyadicSeries/DyadicProfile.lean
+      status: proved
+    - source: Theorem 1.1, minimizer, optimality and approach along a subsequence
+      lean: MO94143.Dyadic.best_constant
+      module: lean/DyadicSeries/DyadicProfile.lean
+      status: proved
+    - source: Proposition 3.2, strict lower margin against the profile
+      lean: MO94143.Dyadic.margin
+      module: lean/DyadicSeries/DyadicProfile.lean
+      status: proved
+    - source: Theorem 1.1, criterion for a uniform additive bound
+      lean: MO94143.Dyadic.uniform_bound_iff
+      module: lean/DyadicSeries/DyadicProfile.lean
+      status: proved
+    - source: Theorem 1.1, minimum as the limit inferior
+      lean: MO94143.Dyadic.liminf_formula
+      module: lean/DyadicSeries/DyadicProfile.lean
+      status: proved
+    - source: Theorem 1.1, maximum as the limit superior
+      lean: MO94143.Dyadic.limsup_formula
+      module: lean/DyadicSeries/DyadicProfile.lean
+      status: proved
+    - source: Theorem 1.1, separated phase values
+      lean: MO94143.Dyadic.oscillation
+      module: lean/DyadicSeries/DyadicProfile.lean
+      status: proved
+    - source: Theorem 1.1, the offset has no limit
+      lean: MO94143.Dyadic.no_limit
+      module: lean/DyadicSeries/DyadicProfile.lean
+      status: proved
+    - source: Sections 5 and 6, range of the profile by a separate formal calculation
+      lean: MO94143.Dyadic.Bounds.range_bound
+      module: lean/DyadicSeries/ProfileDigits.lean
+      status: proved
+    - source: Theorem 1.1, lower limiting value to 20 places
+      lean: MO94143.Dyadic.Bounds.liminf_digits
+      module: lean/DyadicSeries/ProfileDigits.lean
+      status: proved
+    - source: Theorem 1.1, upper limiting value to 20 places
+      lean: MO94143.Dyadic.Bounds.limsup_digits
+      module: lean/DyadicSeries/ProfileDigits.lean
+      status: proved
+    - source: Theorem 1.1, numerical consequence of the margin
+      lean: MO94143.Dyadic.Bounds.sharpened
+      module: lean/DyadicSeries/ProfileDigits.lean
+      status: proved
+    - source: Theorem 1.1, full interval of limit points
+      status: not-formalized
+      note: The intermediate value argument combining the profile statements is given in the paper.
+    - source: Proposition 3.2, upper estimate
+      status: not-formalized
+      note: The paper proves the sharper 26/s bound.
+    - source: Theorem 1.2 and Corollary 4.1
+      status: not-formalized
+      note: The first correction, remainder and distinct scaled limits have paper proofs with rational
+        bounds at two phases.
+    - source: Section 5, Hermite interpolation
+      status: not-formalized
+      note: The separate exact computation and the formal proof use different subdivisions.
+acknowledgements: Hedonist asked the question. fedja suggested the base-two logarithm. sturdy4days
+  gave general bounds in the earlier problem discussion. The periodic profile is related to probabilistic
+  counting by Flajolet and Martin.
+repository:
+  role: substantive-development

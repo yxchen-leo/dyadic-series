@@ -1,0 +1,24 @@
+\documentclass[11pt,reqno,oneside]{amsart}
+\input{macros}
+\hypersetup{pdftitle={Sharp logarithmic bounds and oscillations in a dyadic product series},
+pdfsubject={Classical Analysis and ODEs},
+pdfkeywords={infinite products, dyadic series, logarithmic oscillation, sharp constant}}
+\title[Oscillations in a dyadic product series]{Sharp logarithmic bounds and oscillations in a dyadic product series}
+\author{Chen Yanxi}
+\date{December 16, 2026\qquad\textcopyright\ 2026 Chen Yanxi. All rights reserved}
+\subjclass[2020]{Primary 26D15. Secondary 40A05, 41A60}
+\keywords{infinite products, dyadic series, logarithmic oscillation, sharp constant}
+\begin{document}
+\begin{abstract}
+For a positive integer $s$, let $S(s)$ be the sum over $k\ge0$ of the products of $1-(1-2^{-j})^s$ for $1\le j\le k$. We determine the largest constant $c$ such that $S(s)\ge\log_2 s+c$ for every $s$. It is the minimum of a continuous function invariant under doubling. We prove a strict improvement by $1/(10s)$ and enclose both the limit inferior and the limit superior of the offset in explicit intervals of width $10^{-20}$. These results are formalized in Lean~4. The periodic function is related to the Flajolet--Martin counting algorithm. We also derive a nonconstant periodic coefficient for the term of order $1/s$, with an explicit uniform bound on the remaining error.
+\end{abstract}
+\maketitle
+
+\input{sections/01-bounds}
+\input{sections/02-doubling}
+\input{sections/03-comparison}
+\input{sections/04-first-correction}
+\input{sections/05-extrema}
+\input{sections/06-verification}
+\input{references}
+\end{document}

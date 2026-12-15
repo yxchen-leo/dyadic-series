@@ -1,0 +1,33 @@
+\section{The exponential products}\label{s:profile}
+
+Bernoulli's inequality gives $0\le T_k(s)\le s2^{-k}$ for $s\ge1$, $k\ge1$, by retaining only the final factor in the upper bound. Similarly $0\le P_k(x)\le x2^{-k}$. Hence $1\le B(x)\le1+x$, and the series is locally uniformly convergent. Factoring out the first factor of each nonempty product gives
+\begin{equation}\label{eq:double}
+ B(2x)=1+(1-\ee^{-x})B(x).
+\end{equation}
+The series for $R$ is locally uniformly convergent by the linear bound on $B$. Since $R(2x)=R(x)-\ee^{-x}B(x)$, we have $F(2x)=F(x)$ and
+\begin{equation}\label{eq:limit}
+ F(x)=\lim_{n\to\infty}\bigl(B(2^nx)-n-\logtwo x\bigr).
+\end{equation}
+Indeed $R(2^nx)\to0$ by convergence of the tail.
+
+\subsection*{The first empty position}
+Assume that the counts at the positive integer positions $j$ are independent Poisson variables of means $x2^{-j}$. The probability that all of the first $k$ positions are occupied is $P_k(x)$. Thus $B(x)$ is the expected index of the first empty position. With positions indexed from zero the expectation is $B(x)-1$. This is the Poisson model for the bitmap in the probabilistic counting algorithm of Flajolet and Martin~\cite{fm}. In contrast, for $S(s)$ the counts are independent binomial variables with parameters $(s,2^{-j})$, using separate trials at each position. Drawing a single sample of $s$ geometric random variables gives dependent position counts. The distinction matters in estimating the correction to $B(s)$.
+
+The occurrence of small periodic fluctuations in such counting problems is classical. See also Flajolet, Gourdon and Dumas~\cite{fgd} for the analysis of sums over geometric scales. We give a direct product description of the function that occurs here. For $y>0$ we have
+\[
+ 0<Q(y)\le\min(1,y),\qquad
+ 1-Q(y)\le\sum_{h\ge0}\ee^{-2^h y}.
+\]
+Positivity and local uniform convergence of the product follow from local uniform summability of these losses. Splitting the product after $k$ factors gives
+\[
+ Q(2^{-k}x)=P_k(x)Q(x).
+\]
+In particular, after reindexing the series for $B(2^nx)$,
+\[
+ Q(2^nx) B(2^nx)=\sum_{j=-\infty}^{n}Q(2^jx).
+\]
+Since $(1-Q(t))B(t)\to0$ as $t\to\infty$, \eqref{eq:limit} yields
+\begin{equation}\label{eq:Q}
+ F(x)=\sum_{j\le0}Q(2^jx)-\sum_{j\ge1}(1-Q(2^jx))-\logtwo x.
+\end{equation}
+Both sums converge locally uniformly by the displayed bounds. The first argument omitted from $P_k(x)$ in the product identity is $x$, a point that also fixes the index shift in \eqref{eq:Q}.
