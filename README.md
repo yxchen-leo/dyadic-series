@@ -1,6 +1,6 @@
 # Sharp logarithmic bounds and oscillations in a dyadic product series
 
-**Chen Yanxi** · Manuscript dated 16 December 2026 · 8 pages
+**Chen Yanxi** · Manuscript dated 16 December 2026 · Typeset 18 December 2026 · 8 pages
 
 [Read the paper](output/pdf/DyadicSeries.pdf) · [TeX](paper/main.tex) · [Theorem map](docs/theorem-map.md) · [Lean proofs](lean/Solution.lean) · [Verification record](verification/README.md)
 
