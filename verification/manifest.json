@@ -26,18 +26,27 @@
   },
   "archive": {
     "name": "DyadicSeries-arXiv.zip",
-    "sha256": "827140518b5b98c1a76172345227ed27c90a838dcbffab3f26a9cfcbdb16f662",
+    "sha256": "25d7b9a51a7ca15fddd9e1c3b884978890ffcbd8cdbb0f67b0893886061729a0",
     "entries": 33
+  },
+  "layout": {
+    "date": "2026-12-18",
+    "page_size": "US Letter",
+    "pages": 8,
+    "measurement_dpi": 144,
+    "minimum_required_mm": 25.4,
+    "includes_headers_and_footers": true,
+    "log": "verification/paper.log"
   },
   "sha256": {
     ".gitattributes": "a866d1ff36f2955bbdf110340414fc8eaf16e110241b48df1b038e5f1df0a15a",
     ".github/workflows/verification.yml": "f776fd908a9947f38623482401a453fac72ac6b27736c9f88ac33c69d5f006f4",
     ".gitignore": "3e2c93fcedafebe856cadfa554c7e0174a3b1ff621ec76848f3efa36b075bd07",
     "CITATION.cff": "8089f703d554f5483813bb9846464fb0b14a5f47f18f431cf8b1c866613bcb21",
-    "HISTORY.md": "ee4777fd9db77aa40b477373e278a9e81b2d0d052e2e5bad8a4bb51d88ea3c85",
+    "HISTORY.md": "4354b9ce247667de83d155ba05456ee32c9b1e7326296ccf07e55bd640449843",
     "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
     "NOTICE": "21ca0191447c5ee9c024d17c65294e9680faebce18b4a95b470aa5a214ce15a1",
-    "README.md": "0494978a2b9557a4e084431a4f9aa3317603295280aaa9c40655bcbdf2323695",
+    "README.md": "5ae500e3e5d5192e13f25dda66800db62468d5309db65ecdcab27b64f1453a9f",
     "citation.bib": "3b8c51e689a3498a1940e8c67cd110e5111343fb90832c4c7d4192fac8406e1b",
     "computations/README.md": "141f45d9c74b9f76b765cd16e430b3cbfa0fc66388f86f60fc2df0ee3b54d4ab",
     "computations/expected.txt": "d4fa1751f78dc1bb9c76785dfd6b1f2ee37a7bb2624c099cf85502fdd5e27b1a",
@@ -61,10 +70,10 @@
     "lean/lake-manifest.json": "7676ede5bc32dc0c4a4f019c5f2ebb8e9b62aeda90bb9854c91e0d0d9c4f1d33",
     "lean/lakefile.toml": "0e1bc501dd4869bd035113dca2f2b737c90b45afb94b3e12705f7fae8c4932a4",
     "lean/lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
-    "output/pdf/DyadicSeries.pdf": "8235f381a38b6d7a6ceb51a33663f4dbe4ecf8736ba8487182238d82b7cda2b0",
-    "paper/README.md": "d2d990fcfaf7ad54e094943dbad57ce44abe8300a763ce05cda8bd98d6208442",
-    "paper/macros.tex": "8cf678e7874fe8c0c371d8f61a0383dd29a56eb8f01e80d158827e39ae96fc37",
-    "paper/main.tex": "a5802eae70eb5715ae57edb64478bafffcd840d24a951daa29c29b3c20fd44a3",
+    "output/pdf/DyadicSeries.pdf": "945d9cc0c830a5dbc08b73a092d8662f393ba934910f8cb3ed16393acec9a97a",
+    "paper/README.md": "b5c73ece1d849ec08fe0b8ec3db18ae966b38a88585a8b1218dd1cbaaec743ca",
+    "paper/macros.tex": "71a9492d5d33df8bca34a5320ca2878bdec74ae09abe42e87da8f8b4dec4e5b2",
+    "paper/main.tex": "8cd92b66b49b699faeb8965fb853742d989e006e8e004c0d95b71cbeef6c86a1",
     "paper/references.tex": "551f3b2b50747a3efde62e083fc3dacce78cf556275c491a535ad89574156f05",
     "paper/sections/01-bounds.tex": "d96ac1f330265afe2ee404b4ec79d56244cba4b8b410e3cad43e318baa440b48",
     "paper/sections/02-doubling.tex": "751992e1b492318254d9d791f6bc25316339eb906170d5ae8c3341f9e0aa9843",
@@ -78,12 +87,13 @@
     "scripts/check_comparator.py": "ac3b44da8e69254fcf657b4be8dd0323b5a4b052db329c95ff37d97fc28d9403",
     "scripts/check_computations.py": "815f401cb2750bf48efb4de3c11b93e74d0044c2e3a58e0f74ef2cff7151908e",
     "scripts/check_lean.py": "172c0c1f2cdc52a5d4500493b196663c0c4ffafaec9ad7435049d33bc2e5f939",
+    "scripts/check_pdf.py": "4f42852c7be6dbd52b787bd96567ccbcd55d8a3fa81c5e336d3b22d7dc16a45d",
     "scripts/package_arxiv.py": "daf03f9816d0f72fe44913f260c11fb26fc34eb83fbe790a88deaf727ab033c2",
     "scripts/verify_all.py": "18db3fd9e7b45eb0fb0b189349c1801fd3ff69304f47e069c07a48c9b4cb9f55",
     "scripts/verify_release.py": "7eb1da6dbd5986742b2ccdbd544c2690c12118f9d545dee64645bb12250a5c2f",
-    "verification/README.md": "e7c954d7476f8b8781cbbfb91e5e51013798f9aeb73a8338f4432f23267d126b",
+    "verification/README.md": "5aecb4ae6474d9a27c6b44246b4e0f3b167ac4d023d04883fe7165d4f20c19d8",
     "verification/computations.log": "826b9b5e83fb37a20c98995f737d1e5cc13b6fac1ac011e62f5c960940cbfaab",
     "verification/lean.log": "bf98a3c6ac43a45a0ddbd5247f663734454c74f804b8e7934fb4a6bc06a6f6ad",
-    "verification/paper.log": "5367962610bdce27ba688bca76eb361a616d8a2ab8fc02198c1663d0f1305158"
+    "verification/paper.log": "38255efdea29f10c665fe1173464df9d862290142afdf8a93b2492d5a4338a54"
   }
 }
