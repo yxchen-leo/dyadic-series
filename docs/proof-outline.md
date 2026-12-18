@@ -8,7 +8,7 @@ $$
 S(s)=\sum_{k\ge0}\prod_{j=1}^k (1-(1-2^{-j})^s).
 $$
 
-For every positive integer $s$, the difference $S(s)-\log_2 s$ is strictly larger than $c+1/(10s)$, where $c=0.62949466975834344088\ldots$ is the best additive constant. The offset oscillates. The paper determines its two limiting extrema and gives a periodic first correction.
+The empty product is one. The series converges absolutely for every integer $s$. For every positive integer $s$, the difference $S(s)-\log_2 s$ is strictly larger than $c+1/(10s)$, where $c=0.62949466975834344088\ldots$ is the best additive constant. This constant is both the infimum and the limit inferior of the offset. Its limit superior is $0.62951249321033706246\ldots$, so the offset oscillates. The paper also gives a periodic first correction.
 
 ## Argument
 

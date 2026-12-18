@@ -1,5 +1,9 @@
 # Version history
 
+## Repository release v1.0.1 · 18 December 2026
+
+Specify the empty product, absolute convergence on the integers and the distinct limiting extrema of the offset. Distinguish the paper and Lean error bounds. The manuscript and proof sources are unchanged from the 18 December layout update.
+
 ## Typesetting update · 18 December 2026
 
 - The 8-page PDF leaves at least one inch of clear space on each side, including above the running title and below the page number. The abstract, notes, running heads and references use 10-point type.
