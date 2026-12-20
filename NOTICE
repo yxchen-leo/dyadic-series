@@ -1,26 +1,22 @@
-Sharp bounds and oscillations in a dyadic product series
-Lean formalization, derived from version 1.0.0
+Sharp logarithmic bounds and oscillations in a dyadic product series
+Lean sources of repository release v1.1.0
 
 Copyright 2026 Chen Yanxi for the new material.
-All files in this snapshot are distributed under the Apache License, Version 2.0.
-The companion paper is linked separately and is not part of this snapshot.
+The files in this snapshot are distributed under the Apache License,
+Version 2.0. The separately linked manuscript is outside this snapshot.
 
 This software includes modified material from Left to Solve.
 Copyright 2026 Guillaume Baud and the Left to Solve contributors.
-The original upstream notice is reproduced in lean/UPSTREAM-NOTICE.txt.
-The licensing description in that file refers to its upstream repository.
-The notices in the Lean sources identify individual contributors.
-
-MO94143. Hedonist asked the question. fedja suggested the base-two
-logarithm. sturdy4days gave general bounds in the earlier problem
-discussion. The periodic profile is related to probabilistic counting by
-Flajolet and Martin.
-
-The public precursor is at
+The original notice is reproduced in lean/UPSTREAM-NOTICE.txt.
+Hedonist asked the question. In a comment fedja suggested the binary
+logarithm. In issue 162214 sturdy4days proposed bounds for positive integers.
+Genbox submitted the statement of the worked example using Claude Code
+(claude-sonnet-5-5). The present files restate it under a new name and
+provide a separate proof.
+https://github.com/lefttosolve2/open-math-agents/blob/37f96a4f7249374ead37e516187574b024a998bd/statements/mo-94143.lean#L19
+The precursor was reorganized and ported to Lean 4.35.0.
 https://github.com/yxchen-leo/open-math-agents/tree/1e0b00a27e579d9b6144ba2142f3ad33ee980043/research/mo-94143
+This edition adds six comparisons and the proofs in Refinements.lean.
 
-Changes in this edition include splitting the proof into modules, porting to
-Lean 4.35.0, adding independent paper statements and providing verification
-tools. The original contributors retain credit for their respective work.
-OpenAI Codex (GPT-6) was used extensively. See the README and the contribution statement at
-https://github.com/yxchen-leo/dyadic-series/blob/b7b3dd608f2795f9f49417e8384cd5c73475f283/docs/contributions.md
+Full source and development history
+https://github.com/yxchen-leo/dyadic-series/tree/d3596e68cbb03e5270e7c70a2394f421c518ca2f

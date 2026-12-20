@@ -1,0 +1,94 @@
+{
+  "modules": [
+    {
+      "module": "Challenge",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    {
+      "module": "DyadicSeries.Series",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    {
+      "module": "DyadicSeries.ProfileSpec",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    {
+      "module": "DyadicSeries.AllIntegers",
+      "imports": [
+        "DyadicSeries.Series"
+      ]
+    },
+    {
+      "module": "DyadicSeries.DyadicProfile",
+      "imports": [
+        "DyadicSeries.Series",
+        "DyadicSeries.ProfileSpec"
+      ]
+    },
+    {
+      "module": "DyadicSeries.ProfileDigits",
+      "imports": [
+        "DyadicSeries.DyadicProfile"
+      ]
+    },
+    {
+      "module": "DyadicSeries.Refinements",
+      "imports": [
+        "DyadicSeries.AllIntegers",
+        "DyadicSeries.DyadicProfile"
+      ]
+    },
+    {
+      "module": "DyadicSeries",
+      "imports": [
+        "DyadicSeries.AllIntegers",
+        "DyadicSeries.ProfileDigits",
+        "DyadicSeries.Refinements"
+      ]
+    },
+    {
+      "module": "Solution",
+      "imports": [
+        "DyadicSeries"
+      ]
+    }
+  ],
+  "additional_theorems": [
+    "MO94143.mo94143",
+    "MO94143.all_integers",
+    "MO94143.negative_exponents",
+    "MO94143.zero_exponent",
+    "MO94143.Dyadic.doubling",
+    "MO94143.Dyadic.F_cont",
+    "MO94143.Dyadic.subsequence",
+    "MO94143.Dyadic.best_constant",
+    "MO94143.Dyadic.margin",
+    "MO94143.Dyadic.uniform_bound_iff",
+    "MO94143.Dyadic.liminf_formula",
+    "MO94143.Dyadic.limsup_formula",
+    "MO94143.Dyadic.oscillation",
+    "MO94143.Dyadic.no_limit",
+    "MO94143.Dyadic.Bounds.range_bound",
+    "MO94143.Dyadic.Bounds.liminf_digits",
+    "MO94143.Dyadic.Bounds.limsup_digits",
+    "MO94143.Dyadic.Bounds.sharpened",
+    "MO94143.Dyadic.P_sum",
+    "MO94143.Dyadic.B_bounds",
+    "MO94143.Dyadic.B_continuousAt",
+    "MO94143.Dyadic.loss_bounds",
+    "MO94143.Dyadic.periodic",
+    "MO94143.Dyadic.F_continuousAt",
+    "MO94143.Dyadic.doubling_limit",
+    "MO94143.Dyadic.difference_bound",
+    "MO94143.Dyadic.profile_gap",
+    "MO94143.Dyadic.cluster_interval",
+    "MO94143.Dyadic.infimum_formula",
+    "MO94143.Dyadic.unit_example"
+  ]
+}

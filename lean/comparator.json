@@ -5,7 +5,13 @@
     "DyadicSeriesClaim.all_integers",
     "DyadicSeriesClaim.best",
     "DyadicSeriesClaim.improved",
-    "DyadicSeriesClaim.fluctuation"
+    "DyadicSeriesClaim.fluctuation",
+    "DyadicSeriesClaim.catalogueExample",
+    "DyadicSeriesClaim.zero",
+    "DyadicSeriesClaim.infimum",
+    "DyadicSeriesClaim.profile",
+    "DyadicSeriesClaim.comparison",
+    "DyadicSeriesClaim.limitPoints"
   ],
   "definition_names": [],
   "permitted_axioms": [

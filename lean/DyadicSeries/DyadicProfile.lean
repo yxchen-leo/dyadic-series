@@ -1,6 +1,7 @@
 module
 
 public import DyadicSeries.Series
+public import DyadicSeries.ProfileSpec
 
 -- Reorganized for Lean 4.35.0. See NOTICE for sources and credits.
 
@@ -19,15 +20,6 @@ noncomputable section
 namespace MO94143.Dyadic
 open Real Filter Finset
 open scoped Topology
-
-/-- The finite product with each defect replaced by its Poisson analogue. -/
-def P (x : ℝ) : ℕ → ℝ
-  | 0 => 1
-  | k+1 => P x k * (1 - exp (-x / 2^(k+1)))
-
-def B (x : ℝ) := ∑' k, P x k
-def loss (x : ℝ) (k : ℕ) := exp (-(2^k * x)) * B (2^k * x)
-def F (x : ℝ) := B x - (∑' k, loss x k) - log x / log 2
 
 lemma factor {x : ℝ} (hx : 0 ≤ x) :
     0 ≤ 1-exp (-x) ∧ 1-exp (-x) ≤ 1 ∧ 1-exp (-x) ≤ x := by
