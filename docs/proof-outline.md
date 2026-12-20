@@ -24,13 +24,15 @@ The empty product is one. The series converges absolutely for every integer $s$.
 - [2. The exponential products](../paper/sections/02-doubling.tex)
 - [3. Comparison with the original series](../paper/sections/03-comparison.tex)
 - [4. The first correction term](../paper/sections/04-first-correction.tex)
-- [5. Locating the two extrema](../paper/sections/05-extrema.tex)
+- [5. Enclosing the extreme values of the periodic function](../paper/sections/05-extrema.tex)
 - [6. Formal verification and provenance](../paper/sections/06-verification.tex)
 
 ## Checking the result
 
 The paper computation covers 173 dyadic subintervals, checks the two witnesses and proves distinct correction values at phases 1 and 3/2. The formal proof performs its own 131-leaf comparison.
 
-The original benchmark considered s = 1. The project addresses the general MathOverflow question. Lean uses the upper error bound 1032/s. The paper gives 26/s, states the full interval of limit points and analyzes the first correction. The Hermite computation uses a different subdivision from the formal proof.
+Lean proves all conclusions of Theorem 1.1 for the stated integer domains, including the full interval of subsequential limits. It also proves (2.2) and both inequalities of Proposition 3.2. The example at s = 1 has a separate proof.
+
+The periodic correction in Theorem 1.2 and the two scaled limits in Corollary 4.1 have proofs in Section 4. The [exact computations](../computations/README.md) enclose two values of the correction and test 17 finite examples. The uniform remainder estimate is analytic. This part is outside the Lean proof.
 
 The [replication programs](../computations/README.md) document their inputs and methods. See [reproduction](reproducibility.md) for the checks on the Lean development and manuscript.

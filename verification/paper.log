@@ -1,39 +1,20 @@
-PASS tectonic DyadicSeries.pdf (111169 bytes)
+PASS tectonic DyadicSeries.pdf (124347 bytes)
 No missing characters, overfull boxes or unresolved references in final log.
-PASS tectonic DyadicSeries.pdf (111169 bytes)
+PASS tectonic DyadicSeries.pdf (124347 bytes)
 No missing characters, overfull boxes or unresolved references in final log.
 PASS rebuilt the manuscript from a fresh ZIP extraction
-ZIP DyadicSeries-arXiv.zip 33 files SHA256 25d7b9a51a7ca15fddd9e1c3b884978890ffcbd8cdbb0f67b0893886061729a0
+ZIP DyadicSeries-arXiv.zip 35 files SHA256 ae601299b74660518c226e93e7886587cfe9c8818a5f979ee27147811956580d
 
-Layout check on 18 December 2026
-PASS pdfLaTeX (TeX Live 2025) compiled the extracted ZIP in three passes.
-PASS Local arXiv TeX preflight identified a single main.tex and all 24 ancillary files.
-The local parser used Windows path normalization and two TeX Live search trees.
-PASS All 23 numbered labels and 5 bibliography keys match the previous edition.
-PASS Both PDF builds have embedded fonts, extractable text and the same 7 distinct external links.
-PASS The margin check rejected the earlier PDF on page 2.
-Published PDF SHA-256 945d9cc0c830a5dbc08b73a092d8662f393ba934910f8cb3ed16393acec9a97a
-
-Published PDF
-US Letter, 8 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
-01  31.22  31.04  49.57  26.46
-02  31.22  30.69  28.58  36.51
-03  31.22  30.87  28.58  37.04
-04  31.22  30.69  28.58  39.33
-05  31.04  30.69  28.58  40.57
-06  31.04  31.22  28.58  36.16
-07  31.22  30.69  28.58  35.81
-08  31.04  30.69  28.58  53.45
-All page margins passed, including the running heads and page numbers.
-
-Fresh pdfLaTeX build from the archive
-US Letter, 8 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
-01  31.04  31.04  49.57  26.46
-02  31.22  30.87  28.58  36.69
-03  31.22  31.04  28.58  37.22
-04  31.22  30.87  28.58  39.33
-05  31.04  30.87  28.58  40.75
-06  31.04  30.87  28.58  36.34
-07  31.22  30.87  28.58  35.98
-08  31.04  30.69  28.58  58.03
+Layout check using Poppler
+US Letter, 10 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
+01  31.22  30.87  49.57  26.46
+02  31.04  30.87  28.58  43.04
+03  31.04  30.87  28.58  37.22
+04  31.22  30.87  28.58  37.04
+05  31.22  30.69  28.58  48.68
+06  31.22  30.87  28.58  37.75
+07  31.04  30.69  28.58  38.10
+08  31.22  30.69  28.58  43.74
+09  31.04  30.69  28.58  42.16
+10  31.04  30.69  28.58  128.94
 All page margins passed, including the running heads and page numbers.

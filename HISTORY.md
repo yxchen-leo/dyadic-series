@@ -1,5 +1,12 @@
 # Version history
 
+## Repository release v1.1.0 · 20 December 2026
+
+- Prove the complete interval of subsequential limits, the infimum formula, the comparison bound with constant 26 in Proposition 3.2 and the doubling limit. Check the case at zero and the separate Left to Solve example.
+- Expand the independent comparison from 4 to 10 targets. The 30 other audited results include the telescoping proof of the upper estimate.
+- Revise the manuscript and give the pointwise calculation behind the table in Section 4. Separate the paper proof of the first correction from the Lean proof of Theorem 1.1.
+- Restore the public comment date, distinguish the original question from the catalogue statement and credit the earlier estimates.
+
 ## Repository release v1.0.1 · 18 December 2026
 
 Specify the empty product, absolute convergence on the integers and the distinct limiting extrema of the offset. Distinguish the paper and Lean error bounds. The manuscript and proof sources are unchanged from the 18 December layout update.

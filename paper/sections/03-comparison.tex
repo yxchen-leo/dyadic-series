@@ -1,6 +1,12 @@
 \section{Comparison with the original series}\label{s:offset}
 
-We will use a bound on all geometric scales. For every integer $p\ge1$ and $x>0$,
+By \eqref{eq:BF} the error in approximating $D(s)$ by $F(s)$ is
+\[
+ D(s)-F(s)=S(s)-B(s)+R(s).
+\]
+For positive integers $s$ both terms on the right are nonnegative.
+To bound their sum from above we estimate the contributions from
+all scales. For every integer $p\ge1$ and $x>0$,
 \begin{equation}\label{eq:dyad}
  \sum_{j\in\Z}(x2^{-j})^p\ee^{-x2^{-j}}
  \le 2^p\int_0^\infty t^{p-1}\ee^{-t}\dd t
@@ -13,15 +19,21 @@ For $s\ge1$ and $0<y\le s/2$ define
  a_s(y)=-s\log(1-y/s)-y,\qquad
  \delta_s(y)=\ee^{-y}-(1-y/s)^s=\ee^{-y}(1-\ee^{-a_s(y)}).
 \]
-The positive logarithmic series and a geometric bound on its tail give
+Since $a_s(y)=s\sum_{n\ge2}(y/s)^n/n$, we use
+\[
+ s\sum_{n\ge r}\frac{(y/s)^n}{n}
+ \le\frac{s(y/s)^r}{r(1-y/s)}\qquad (r=2,3)
+\]
+to obtain
 \begin{equation}\label{eq:a}
  \frac{y^2}{2s}\le a_s(y)\le\frac{y^2}s,\qquad
  0\le a_s(y)-\frac{y^2}{2s}\le\frac{2y^3}{3s^2}.
 \end{equation}
-Indeed, the second and higher powers have denominators at least two and the third and higher powers have denominators at least three. In particular $0<\delta_s(y)\le y^2\ee^{-y}/s$.
+In particular $0<\delta_s(y)\le y^2\ee^{-y}/s$. We can now sum
+the contributions from changing one factor at a time.
 
 \begin{lemma}\label{l:replace}
-For $y_j=s2^{-j}$,
+Let $s$ be a positive integer and $y_j=s2^{-j}$ for $j\ge1$. Then
 \[
  S(s)-B(s)=\sum_{j\ge1}T_{j-1}(s)\delta_s(y_j)B(y_j).
 \]
@@ -29,8 +41,11 @@ For $y_j=s2^{-j}$,
 \begin{proof}
 In $P_k(s)$ replace the factors by those of $T_k(s)$, from the first to the last. The change at step $j$ is
 $T_{j-1}(s)\delta_s(y_j) P_{k-j}(y_j)$.
-Sum over $k\ge1$ and interchange the two sums of nonnegative terms.
+We sum over $k\ge1$ and interchange the two sums of nonnegative terms.
 \end{proof}
+
+For the lower bound it suffices to retain one summand with
+$1\le y_j<2$ when $s\ge2$. At $s=1$ we use $R(1)$ instead.
 
 \begin{proposition}\label{p:margin}
 For every positive integer $s$,
@@ -39,7 +54,7 @@ For every positive integer $s$,
 \]
 \end{proposition}
 \begin{proof}
-By Lemma~\ref{l:replace}, $B(y)\le1+y$ and \eqref{eq:dyad},
+Write $y_j=s2^{-j}$ for $j\in\Z$. By Lemma~\ref{l:replace}, $B(y)\le1+y$ and \eqref{eq:dyad},
 \[
  0<S(s)-B(s)\le \frac1s\sum_{j\ge1}(y_j^2+y_j^3)\ee^{-y_j}
  \le \frac{20}s .
@@ -68,12 +83,26 @@ For $x\in[1,2]$ let $s_n=\lfloor2^nx\rfloor$. Since $F(s_n)=F(2^{-n}s_n)$, conti
 \[
  \lim_{n\to\infty}D(s_n)=F(x).
 \]
-The image of $[1,2]$ under $F$ is a compact interval. Every $F(s)$ belongs to it by invariance under doubling. The same comparison implies that no limit point of $D(s)$ lies outside it. Thus the two extrema are $\cl$ and $\ch$. The strict bound \eqref{eq:margin} follows, while the subsequence for a minimizer forces optimality.
+The indices $s_n$ increase strictly, and $F([1,2])$ is a compact
+interval. By invariance under doubling, $F(s)$ lies in this interval
+for every $s\ge1$. Proposition~\ref{p:margin} gives
+$|D(s)-F(s)|\le26/s$, so every subsequential limit belongs to the
+same interval. Its endpoints are therefore $\cl$ and $\ch$.
+
+Since $F(s)\ge\cl$, Proposition~\ref{p:margin} gives \eqref{eq:margin}.
+If $D(s)\ge c$ for all positive integers, choosing a minimizer $x$
+of $F$ on $[1,2]$ gives $c\le\lim_n D(s_n)=\cl$. This proves
+$\inf_{s\ge1}D(s)=\cl$ and optimality.
 
 At $s=0$ only the empty product contributes. For $m\ge1$, let $U_k=\prod_{j=1}^k(1-2^{-j})$. Separating the first factor and bounding the remaining product below by $1-\sum_{j\ge2}2^{-j}$ gives $U_k\ge1/4$. Then
 \[
  T_k(-m)=(-1)^k\frac{T_k(m)}{U_k^m},\qquad
  |T_k(-m)|\le4^m\frac{m^k}{k!},
 \]
-because $1-(1-2^{-j})^m\le m2^{-j}\le m/j$. This proves absolute convergence. Keep the empty product and the odd terms for the lower bound at $-m$.
+because $1-(1-2^{-j})^m\le m2^{-j}\le m/j$. This proves absolute convergence. The even terms are nonnegative, so
+\[
+ S(-m)\ge 1-4^m\sum_{\substack{k\ge1\\ k\ \mathrm{odd}}}
+                     \frac{m^k}{k!}
+       =1-4^m\sinh m.\qedhere
+\]
 \end{proof}

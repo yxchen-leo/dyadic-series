@@ -1,7 +1,19 @@
 {
   "modules": [
     {
+      "module": "Challenge",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    {
       "module": "DyadicSeries.Series",
+      "imports": [
+        "Mathlib"
+      ]
+    },
+    {
+      "module": "DyadicSeries.ProfileSpec",
       "imports": [
         "Mathlib"
       ]
@@ -15,7 +27,8 @@
     {
       "module": "DyadicSeries.DyadicProfile",
       "imports": [
-        "DyadicSeries.Series"
+        "DyadicSeries.Series",
+        "DyadicSeries.ProfileSpec"
       ]
     },
     {
@@ -25,22 +38,24 @@
       ]
     },
     {
+      "module": "DyadicSeries.Refinements",
+      "imports": [
+        "DyadicSeries.AllIntegers",
+        "DyadicSeries.DyadicProfile"
+      ]
+    },
+    {
       "module": "DyadicSeries",
       "imports": [
         "DyadicSeries.AllIntegers",
-        "DyadicSeries.ProfileDigits"
+        "DyadicSeries.ProfileDigits",
+        "DyadicSeries.Refinements"
       ]
     },
     {
       "module": "Solution",
       "imports": [
         "DyadicSeries"
-      ]
-    },
-    {
-      "module": "Challenge",
-      "imports": [
-        "Mathlib"
       ]
     }
   ],
@@ -62,6 +77,18 @@
     "MO94143.Dyadic.Bounds.range_bound",
     "MO94143.Dyadic.Bounds.liminf_digits",
     "MO94143.Dyadic.Bounds.limsup_digits",
-    "MO94143.Dyadic.Bounds.sharpened"
+    "MO94143.Dyadic.Bounds.sharpened",
+    "MO94143.Dyadic.P_sum",
+    "MO94143.Dyadic.B_bounds",
+    "MO94143.Dyadic.B_continuousAt",
+    "MO94143.Dyadic.loss_bounds",
+    "MO94143.Dyadic.periodic",
+    "MO94143.Dyadic.F_continuousAt",
+    "MO94143.Dyadic.doubling_limit",
+    "MO94143.Dyadic.difference_bound",
+    "MO94143.Dyadic.profile_gap",
+    "MO94143.Dyadic.cluster_interval",
+    "MO94143.Dyadic.infimum_formula",
+    "MO94143.Dyadic.unit_example"
   ]
 }

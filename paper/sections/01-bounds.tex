@@ -4,7 +4,12 @@ For $s\in\Z$, put
  T_k(s)=\prod_{j=1}^k\bigl(1-(1-2^{-j})^s\bigr),
  \qquad S(s)=\sum_{k=0}^{\infty}T_k(s).
 \]
-In particular $T_0(s)=1$. Hedonist~\cite{problem} asked for a useful lower bound for this series. In a comment, fedja suggested $\logtwo s$ for positive $s$. At $s=1$ the products are $2^{-k(k+1)/2}$, but as $s$ grows the first several products are close to one. Write $D(s)=S(s)-\logtwo s$ for $s\ge1$.
+Here $T_0(s)=1$. Hedonist~\cite{problem} asked for a
+closed-form lower bound for $S(s)$. At $s=1$ we have $T_k(1)=2^{-k(k+1)/2}$. As $s$ grows, the first several products
+approach one. In a \href{https://mathoverflow.net/questions/94143/useful-lower-bound-on-an-infinite-sum\#comment241776_94143}{comment}, fedja suggested the lower bound $\logtwo s$.
+
+For $s\ge1$, how small can $D(s)=S(s)-\logtwo s$ be? We determine the
+infimum and show that $D(s)$ oscillates as $s\to\infty$.
 
 \begin{theorem}\label{t:bounds}
 The series defining $S(s)$ converges absolutely for every integer $s$. For positive integers let
@@ -22,10 +27,11 @@ The coefficient $\cl$ cannot be increased even if the last term is omitted. More
  0.62951249321033706246&<\ch<0.62951249321033706247.
 \end{aligned}
 \end{equation}
-Every point of $[\cl,\ch]$ is a subsequential limit. At the other integer arguments, $S(0)=1$ and $S(-m)\ge1-4^m\sinh m$ for positive integers $m$.
+The set of subsequential limits of $D(s)$ is $[\cl,\ch]$. At the other integer arguments, $S(0)=1$ and $S(-m)\ge1-4^m\sinh m$ for positive integers $m$.
 \end{theorem}
 
-We define the function responsible for the oscillation without any numerical parameters. For real $x>0$, set
+To describe the oscillation we replace $(1-2^{-j})^s$ by
+$\ee^{-s/2^j}$ in each factor. For real $x>0$ set
 \begin{equation}\label{eq:BF}
 \begin{aligned}
  P_k(x)&=\prod_{j=1}^k(1-\ee^{-x/2^j}), &
@@ -34,7 +40,12 @@ We define the function responsible for the oscillation without any numerical par
  F(x)&=B(x)-R(x)-\logtwo x.
 \end{aligned}
 \end{equation}
-The function $F$ is continuous, $F(2x)=F(x)$, and $\cl,\ch$ are its minimum and maximum on $[1,2]$. The exclusion of a limit for $D$ in \eqref{eq:values} is quantitative. The difference $\ch-\cl$ is about $1.78\cdot10^{-5}$, visible on the scale of Figure~\ref{fig:period}.
+The function $F$ is continuous and satisfies $F(2x)=F(x)$. Its minimum
+and maximum on $[1,2]$ are $\cl$ and $\ch$. By \eqref{eq:values} the
+difference $\ch-\cl$ is about $1.78\cdot10^{-5}$, so $D(s)$ has no limit.
+Figure~\ref{fig:period} uses the finite approximation to $F$ in
+Section~\ref{s:digits}. The two marked points give one-sided bounds
+on the extreme values.
 \begin{figure}[tb]
 \centering
 \setlength{\unitlength}{1pt}
@@ -91,12 +102,15 @@ The function $F$ is continuous, $F(2x)=F(x)$, and $\cl,\ch$ are its minimum and 
 \put(43.935,62.466){\makebox(0,0){$\bullet$}}
 \put(176.456,-26.651){\makebox(0,0){$\bullet$}}
 \end{picture}
-\caption{One period of $10^6(F(x)-0.6295)$, drawn using the finite
-sum $H$ in Section~\ref{s:digits}. The points are the two witnesses
-used there to bound the extrema.}
+\caption{One period of $10^6(F(x)-0.6295)$ on $1\le x\le2$.}
 \label{fig:period}
 \end{figure}
 
+
+The discrepancy $D(s)-F(s)$ is positive and of order $1/s$.
+To find its leading coefficient, we expand the change in a single
+factor and sum over all dyadic scales. The factors preceding that
+change contribute an infinite product.
 
 \begin{theorem}\label{t:expansion}
 For $x>0$, put $Q(x)=\prod_{h\ge0}(1-\ee^{-2^h x})$. The series
@@ -110,4 +124,19 @@ defines a continuous positive function with $G(2x)=G(x)$. For every positive int
 \]
 \end{theorem}
 
-Section~\ref{s:profile} explains the connection to probabilistic counting. Sections~\ref{s:offset} and~\ref{s:second} compare the original products with the exponential products. Section~\ref{s:digits} gives reproducible bounds for the two extrema. We include a separate discussion of exactly what is checked by the computer in Section~\ref{s:lean}.
+\noindent\textbf{Organization.}
+In Section~\ref{s:profile} we derive the doubling relation for $B$
+and explain its connection with probabilistic counting. In
+Section~\ref{s:offset} we change one factor at a time. An estimate
+for a single change gives the strict margin in \eqref{eq:margin},
+while the sum of the changes determines the set of subsequential
+limits. In Section~\ref{s:second} we retain the leading term of each
+change to prove Theorem~\ref{t:expansion}. Sections~\ref{s:digits}
+and~\ref{s:lean} give two independent ways to establish
+\eqref{eq:values}.
+
+\noindent\textbf{Conventions and notation.}
+The exponent $s$ is an integer and is positive whenever $D(s)$ occurs.
+The functions in \eqref{eq:BF} and \eqref{eq:G} have positive real
+arguments. Products over empty index sets equal one. We use $\log$
+for the natural logarithm and $\logtwo$ for the binary logarithm.

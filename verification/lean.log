@@ -8,18 +8,26 @@ PIN aesop 4a174c490d8707121c4a9290800489f105d85e07
 PIN Qq dce0ad79c486cb1fb504af04f953c3466b0c6db8
 PIN batteries 66e469188fe07963e5cf666c7d4433f45b8131c5
 PIN Cli c24fe6078c630e89b489bffe59b3e20ac30d12c8
+BUILD Challenge
+Challenge contains intentional placeholders outside the proof graph.
 BUILD DyadicSeries.Series
+BUILD DyadicSeries.ProfileSpec
 BUILD DyadicSeries.AllIntegers
 BUILD DyadicSeries.DyadicProfile
 BUILD DyadicSeries.ProfileDigits
+BUILD DyadicSeries.Refinements
 BUILD DyadicSeries
 BUILD Solution
-BUILD Challenge
-Challenge contains 4 intentional placeholders outside the proof graph.
 AXIOMS DyadicSeriesClaim.all_integers [Classical.choice, Quot.sound, propext]
 AXIOMS DyadicSeriesClaim.best [Classical.choice, Quot.sound, propext]
 AXIOMS DyadicSeriesClaim.improved [Classical.choice, Quot.sound, propext]
 AXIOMS DyadicSeriesClaim.fluctuation [Classical.choice, Quot.sound, propext]
+AXIOMS DyadicSeriesClaim.catalogueExample [Classical.choice, Quot.sound, propext]
+AXIOMS DyadicSeriesClaim.zero [Classical.choice, Quot.sound, propext]
+AXIOMS DyadicSeriesClaim.infimum [Classical.choice, Quot.sound, propext]
+AXIOMS DyadicSeriesClaim.profile [Classical.choice, Quot.sound, propext]
+AXIOMS DyadicSeriesClaim.comparison [Classical.choice, Quot.sound, propext]
+AXIOMS DyadicSeriesClaim.limitPoints [Classical.choice, Quot.sound, propext]
 AXIOMS MO94143.mo94143 [Classical.choice, Quot.sound, propext]
 AXIOMS MO94143.all_integers [Classical.choice, Quot.sound, propext]
 AXIOMS MO94143.negative_exponents [Classical.choice, Quot.sound, propext]
@@ -38,9 +46,21 @@ AXIOMS MO94143.Dyadic.Bounds.range_bound [Classical.choice, Quot.sound, propext]
 AXIOMS MO94143.Dyadic.Bounds.liminf_digits [Classical.choice, Quot.sound, propext]
 AXIOMS MO94143.Dyadic.Bounds.limsup_digits [Classical.choice, Quot.sound, propext]
 AXIOMS MO94143.Dyadic.Bounds.sharpened [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.P_sum [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.B_bounds [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.B_continuousAt [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.loss_bounds [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.periodic [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.F_continuousAt [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.doubling_limit [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.difference_bound [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.profile_gap [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.cluster_interval [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.infimum_formula [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.unit_example [Classical.choice, Quot.sound, propext]
 EXPORT Challenge with dependencies
 EXPORT Solution with dependencies
-Lake.Check matched 4 statements and checked 22 theorem dependencies.
+Lake.Check matched 10 statements and checked 40 theorem dependencies.
 REPLAY exported solution in an empty kernel environment
 Lean default kernel accepts the solution
-PASS 7 fresh builds, 22 axiom reports, 4 statement comparisons and kernel replay.
+PASS 9 fresh builds, 40 axiom reports, 10 statement comparisons and kernel replay.
