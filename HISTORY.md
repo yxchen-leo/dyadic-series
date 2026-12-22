@@ -1,5 +1,12 @@
 # Version history
 
+## Repository release v1.2.0 · 22 December 2026
+
+- Formalize the periodic first correction and the two distinct scaled limits. The four error bounds sum to 633, improving the convenient constant 640.
+- Prove the product representation and the independent count models, and show why counts from a shared sample need a different argument.
+- Check the six table rows, the derivative and truncation estimates and both Hermite witnesses in Lean. Retain the earlier proof with a different subdivision.
+- Expand the comparison from 10 to 27 targets and the audit from 40 to 225 results. Accept an empty axiom list only for an explicit report of no axioms.
+
 ## Repository release v1.1.0 · 20 December 2026
 
 - Prove the complete interval of subsequential limits, the infimum formula, the comparison bound with constant 26 in Proposition 3.2 and the doubling limit. Check the case at zero and the separate Left to Solve example.

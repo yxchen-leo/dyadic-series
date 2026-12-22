@@ -33,6 +33,6 @@ The [upstream notice](../lean/UPSTREAM-NOTICE.txt) and [project notice](../NOTIC
 
 ## Authorship and computational assistance
 
-The manuscript is attributed to Chen Yanxi. OpenAI Codex (GPT-6) was used extensively in the mathematical investigation, proof construction, Lean code, checking, literature searches, drafting and repository preparation. OpenAI Codex (`gpt-6.3-astra`) assisted with the new formal proofs, verification and manuscript revision on 20 December. Earlier contributors have their own roles and tool histories. The [bibliography](../paper/references.tex) gives the cited sources.
+The manuscript is attributed to Chen Yanxi. OpenAI Codex (GPT-6) was used extensively in the mathematical investigation, proof construction, Lean code, checking, literature searches, drafting and repository preparation. OpenAI Codex (`gpt-6.3-astra`) assisted with the new formal proofs, verification and manuscript revisions on 20 and 22 December. Earlier contributors have their own roles and tool histories. The [bibliography](../paper/references.tex) gives the cited sources.
 
 The [verification record](../verification/README.md) covers named formal statements and specific computations. Human assessment of the exposition and correspondence to the problem is a separate task. No external peer review or endorsement is implied.

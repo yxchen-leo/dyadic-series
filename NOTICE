@@ -1,5 +1,5 @@
 Sharp logarithmic bounds and oscillations in a dyadic product series
-Software and manuscript, version 1.1.0
+Software and manuscript, version 1.2.0
 
 Copyright 2026 Chen Yanxi for the new material.
 The Lean development, computation programs, verification and build scripts,
@@ -34,3 +34,7 @@ OpenAI Codex (GPT-6) was used extensively. See docs/contributions.md.
 
 Version 1.1.0 adds six comparisons, the full cluster interval and a sharper
 formal comparison. OpenAI Codex (gpt-6.3-astra) assisted with this revision.
+
+Version 1.2.0 adds proofs of the count models, the expansion and the
+Hermite calculation. OpenAI Codex (gpt-6.3-astra) assisted with the
+formalization, verification and revision.

@@ -86,14 +86,37 @@ def environment(work: Path, mathlib: Path | None) -> tuple[dict, dict]:
 def inspect(audit: dict, config: dict, files: dict) -> list[str]:
     targets = config["theorem_names"]
     names = [*targets, *audit["additional_theorems"]]
-    need(len(targets) == 10 and len(names) == 40 and len(set(names)) == len(names)
+    need(len(targets) == 27 and len(names) == 225 and len(set(names)) == len(names)
          and all(re.fullmatch(r"[A-Za-z0-9_.]+", n) for n in names),
          "Invalid or incomplete list of theorems")
     need(config["challenge_module"] == "Challenge" and config["solution_module"] == "Solution"
          and config["definition_names"] == []
          and set(config["permitted_axioms"]) == check_axioms.STANDARD,
          "Unexpected comparator policy")
-    done = {"Mathlib"}
+    done = {
+        "Mathlib",
+        "Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas",
+        "Mathlib.Analysis.Calculus.IteratedDeriv.WithinZpow",
+        "Mathlib.Analysis.Calculus.LocalExtr.Rolle",
+        "Mathlib.Analysis.Calculus.MeanValue",
+        "Mathlib.Analysis.Complex.ExponentialBounds",
+        "Mathlib.Analysis.Normed.Module.MultipliableUniformlyOn",
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+        "Mathlib.Analysis.SpecialFunctions.Gamma.Basic",
+        "Mathlib.Analysis.SpecialFunctions.Log.Deriv",
+        "Mathlib.MeasureTheory.Integral.DominatedConvergence",
+        "Mathlib.Probability.Distributions.Binomial",
+        "Mathlib.Probability.Distributions.Poisson.Basic",
+        "Mathlib.Probability.HasLaw",
+        "Mathlib.Probability.Independence.Basic",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.FunProp",
+        "Mathlib.Tactic.IntervalCases",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring",
+        "Mathlib.Topology.Algebra.InfiniteSum.NatInt",
+    }
     sources = set()
     for row in audit["modules"]:
         name = row["module"]

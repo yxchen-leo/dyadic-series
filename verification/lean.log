@@ -10,13 +10,47 @@ PIN batteries 66e469188fe07963e5cf666c7d4433f45b8131c5
 PIN Cli c24fe6078c630e89b489bffe59b3e20ac30d12c8
 BUILD Challenge
 Challenge contains intentional placeholders outside the proof graph.
-BUILD DyadicSeries.Series
 BUILD DyadicSeries.ProfileSpec
+BUILD DyadicSeries.Series
 BUILD DyadicSeries.AllIntegers
 BUILD DyadicSeries.DyadicProfile
 BUILD DyadicSeries.ProfileDigits
 BUILD DyadicSeries.Refinements
 BUILD DyadicSeries
+BUILD DyadicSeries.DyMoment
+BUILD DyadicSeries.DyProduct
+BUILD DyadicSeries.DySingle
+BUILD DyadicSeries.DyCoefficient
+BUILD DyadicSeries.DyReplace
+BUILD DyadicSeries.DyPrefix
+BUILD DyadicSeries.DySmall
+BUILD DyadicSeries.DyLarge
+BUILD DyadicSeries.DyCut
+BUILD DyadicSeries.DySegment
+BUILD DyadicSeries.DyCalc
+BUILD DyadicSeries.DyValues
+BUILD DyadicSeries.DyLimits
+BUILD DyadicSeries.DyProfile
+BUILD DyadicSeries.DyTruncate
+BUILD DyadicSeries.DyAccuracy
+BUILD DyadicSeries.DyBell
+BUILD DyadicSeries.DyLeaf
+BUILD DyadicSeries.DyFourth
+BUILD DyadicSeries.DyTable
+BUILD DyadicSeries.DyTest
+BUILD DyadicSeries.DyRows
+BUILD DyadicSeries.DyRolle
+BUILD DyadicSeries.DyQuartic
+BUILD DyadicSeries.DyHermite
+BUILD DyadicSeries.DyBernstein
+BUILD DyadicSeries.DyJet
+BUILD DyadicSeries.DyEnclose
+BUILD DyadicSeries.DyCover
+BUILD DyadicSeries.DyPoints
+BUILD DyadicSeries.DyOccupancy
+BUILD DyadicSeries.DyLaws
+BUILD DyadicSeries.DyDependence
+BUILD DyadicSeries.DyComparison
 BUILD Solution
 AXIOMS DyadicSeriesClaim.all_integers [Classical.choice, Quot.sound, propext]
 AXIOMS DyadicSeriesClaim.best [Classical.choice, Quot.sound, propext]
@@ -28,6 +62,23 @@ AXIOMS DyadicSeriesClaim.infimum [Classical.choice, Quot.sound, propext]
 AXIOMS DyadicSeriesClaim.profile [Classical.choice, Quot.sound, propext]
 AXIOMS DyadicSeriesClaim.comparison [Classical.choice, Quot.sound, propext]
 AXIOMS DyadicSeriesClaim.limitPoints [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.product_profile [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.grid_bound [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.logarithm_bounds [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.delta_bounds [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.replacement [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.first_correction [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.sharper_error [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.rounded_limit [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.two_limits [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.no_scaled_limit [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.table_rows [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.truncation_bounds [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.hermite_range [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.hermite_witnesses [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.shared_sample [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.poisson_model [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.binomial_model [Classical.choice, Quot.sound, propext]
 AXIOMS MO94143.mo94143 [Classical.choice, Quot.sound, propext]
 AXIOMS MO94143.all_integers [Classical.choice, Quot.sound, propext]
 AXIOMS MO94143.negative_exponents [Classical.choice, Quot.sound, propext]
@@ -58,9 +109,177 @@ AXIOMS MO94143.Dyadic.profile_gap [Classical.choice, Quot.sound, propext]
 AXIOMS MO94143.Dyadic.cluster_interval [Classical.choice, Quot.sound, propext]
 AXIOMS MO94143.Dyadic.infimum_formula [Classical.choice, Quot.sound, propext]
 AXIOMS MO94143.Dyadic.unit_example [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.grid_pos [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.grid_up [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.grid_down [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.grid_step [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.band_disjoint [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.kernel_integral [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.band_lower [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.moment_finite [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.moment_grid [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.grow_pos [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.shrink_pos [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.moment_pos [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.moment_along [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.moment_grow [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.moment_shrink [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.split_grid [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.dyadic_exp_bound [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.dyadic_exp [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.Q_converges [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.Q_positive [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.Q_le_one [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.Q_double [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.Q_le_arg [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.Q_tail [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.Q_error [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.Q_continuous [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.Q_at [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.log_cubic [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.exp_remainder [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.excess_bounds [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.delta_exp [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.single_approximation [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.basis_pos [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.basis_bound [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.G_summable [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.G_pos [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.G_periodic [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.G_doubling [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.G_formula [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.G_split [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.basis_at [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.basis_local [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.G_continuous [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.shrink_le [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.shrink_ratio [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.delta_step [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.single_step [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.effect_bounds [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.effect_sum [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.residual_step [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.residual_limit [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.Q_prefix [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.prefix_step [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.prefix_error [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.product_error [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.cost_sum [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.error_algebra [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.error_one [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.small_scales [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.grow_ge [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.large_basis [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.large_loss [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.scaled_error [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.expansion [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.low_tail [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.high_product [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.high_tail [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.grow_succ [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.tail_step [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.segment_exact [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.segment_nonneg [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.truncation [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.run_valid [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.run_same [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.box_valid [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.box_one [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.box_other [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.first_value [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.second_value [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.G_separated [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.slope_bound [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.slope_limit [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.power_limit [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.geometric_error [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.quadratic_error [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.boundary_limit [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.smaller_products [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.larger_sum [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.boundary_step [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.H_terms [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.B_prefix [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.P_step_bound [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.shifted_bound [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.finite_tail [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.top_exponential [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.loss_majorant [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.loss_tiny [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.F_doubled [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.H_error [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.bell_product [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.partial_nonneg [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.partial_le [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.bell_step [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.bell_four [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.leaf_bound [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.qterm_succ [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.qterm_smooth [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.qterm_bound [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.product_four [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.log_four [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.log2_four [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.core_smooth [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.core_four [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.H_four [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.term_cap [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.series_cap [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.sample_error [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.square_value [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.prefix_value [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.estimate_row [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.check_8 [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.check_32 [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.check_512 [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.check_2048 [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.check_96 [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.check_384 [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.between_zeros [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.rolle_four [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.poly_derivative [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.poly_four [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.bridge_four [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.bridge_smooth [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.bridge_ends [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.bridge_delta [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.hermite_remainder [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.squared_gap [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.hermite_error [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.bernstein_identity [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.bernstein_bounds [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.H_smooth [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.interpolation_test [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.cut_succ [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.qterm_deriv [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.cut_deriv [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.H_deriv [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.jet_scale [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.jet_exp [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.jet_run [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.endpoint_values [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.width_error [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.within_box [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.coefficient_test [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.accept_sound [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.subdivision_size []
+AXIOMS MO94143.Dyadic.Correction.subdivision_ok [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.coordinate_error [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.probe_sound [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.probe_tests [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.occupied_iff [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.occupied_meas [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.occupied_prob [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.first_index [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.empty_ae [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.first_expectation [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.poisson_tail [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.binomial_tail [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.first_law [Classical.choice, Quot.sound, propext]
+AXIOMS MO94143.Dyadic.Correction.full_cell [Classical.choice, Quot.sound, propext]
 EXPORT Challenge with dependencies
 EXPORT Solution with dependencies
-Lake.Check matched 10 statements and checked 40 theorem dependencies.
+Lake.Check matched 27 statements and checked 225 theorem dependencies.
 REPLAY exported solution in an empty kernel environment
 Lean default kernel accepts the solution
-PASS 9 fresh builds, 40 axiom reports, 10 statement comparisons and kernel replay.
+PASS 43 fresh builds, 225 axiom reports, 27 statement comparisons and kernel replay.

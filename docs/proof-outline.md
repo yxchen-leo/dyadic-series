@@ -16,7 +16,8 @@ The empty product is one. The series converges absolutely for every integer $s$.
 
 2. For integer inputs compare the product factors one at a time. A term near the dyadic scale of the parameter gives a strict lower margin. Subsequences with a fixed limiting phase force the best constant.
 
-3. Control the extrema with outward rounding. The paper uses Hermite interpolation, while the formal proof uses power series with a bound on the remainder. Expanding the factor differences one order further gives the periodic correction in the paper.
+3. Keep the first term in the expansion of each factor difference. The four error estimates sum to 633. This identifies the periodic correction and controls the error uniformly over all positive integer exponents.
+4. Bound the two extreme values by Hermite interpolation. A separate power series argument gives the same enclosures.
 
 ## Source sections
 
@@ -29,10 +30,6 @@ The empty product is one. The series converges absolutely for every integer $s$.
 
 ## Checking the result
 
-The paper computation covers 173 dyadic subintervals, checks the two witnesses and proves distinct correction values at phases 1 and 3/2. The formal proof performs its own 131-leaf comparison.
-
-Lean proves all conclusions of Theorem 1.1 for the stated integer domains, including the full interval of subsequential limits. It also proves (2.2) and both inequalities of Proposition 3.2. The example at s = 1 has a separate proof.
-
-The periodic correction in Theorem 1.2 and the two scaled limits in Corollary 4.1 have proofs in Section 4. The [exact computations](../computations/README.md) enclose two values of the correction and test 17 finite examples. The uniform remainder estimate is analytic. This part is outside the Lean proof.
+The Lean proof covers the Hermite calculation on 173 dyadic intervals and a second argument with 131 intervals. It gives strict bounds for the two correction values at phases 1 and 3/2, verifies the six table rows and proves both limiting assertions. The independent finite tests use 17 positive integers.
 
 The [replication programs](../computations/README.md) document their inputs and methods. See [reproduction](reproducibility.md) for the checks on the Lean development and manuscript.

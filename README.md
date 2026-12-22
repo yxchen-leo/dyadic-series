@@ -1,6 +1,6 @@
 # Sharp logarithmic bounds and oscillations in a dyadic product series
 
-**Chen Yanxi** · Manuscript dated 16 December 2026 · Revised 20 December 2026 · 10 pages
+**Chen Yanxi** · Manuscript dated 16 December 2026 · Revised 22 December 2026 · 10 pages
 
 [Read the paper](output/pdf/DyadicSeries.pdf) · [TeX](paper/main.tex) · [Theorem map](docs/theorem-map.md) · [Lean proofs](lean/Solution.lean) · [Verification record](verification/README.md) · [Releases](https://github.com/yxchen-leo/dyadic-series/releases)
 
@@ -16,17 +16,15 @@ The empty product is one. The series converges absolutely for every integer $s$.
 
 ## Formal proof and scope
 
-Lean proves all conclusions of Theorem 1.1 for the stated integer domains, including the full interval of subsequential limits. It also proves (2.2) and both inequalities of Proposition 3.2. The example at s = 1 has a separate proof.
-
-For $D(s)=S(s)-\log_2 s$ and the continuous function $F$ of equation (1.3), Lean verifies
+The general lower bound, both limiting extrema and the full interval of limit points are proved in Lean. The first correction explains why multiplying the residual by the exponent still leaves an oscillation. If $D(s)=S(s)-\log_2 s$, then for each positive integer $s$,
 
 $$
-\frac{1}{10s} < D(s)-F(s) \le \frac{26}{s}.
+\left| D(s)-F(s)-\frac{G(s)}{s} \right| \le \frac{633}{s^2}.
 $$
 
-The [independent specification](lean/Challenge.lean) contains 10 proof obligations. The [solution](lean/Solution.lean) has no placeholders. The [machine-readable map](formalization.yaml) also identifies 30 further audited declarations. The independent Lean calculation of the extreme values uses 131 subintervals, while the Hermite calculation uses 173.
+The functions $F$ and $G$ are continuous on the positive real axis and unchanged by doubling. The [uniform estimate](lean/DyadicSeries/DyComparison.lean) implies the bound with 640 in Theorem 1.2. Along the two sequences in Corollary 4.1, $s(D(s)-F(s))$ tends to two different values.
 
-The periodic correction in Theorem 1.2 and the two scaled limits in Corollary 4.1 have proofs in Section 4. The [exact computations](computations/README.md) enclose two values of the correction and test 17 finite examples. The uniform remainder estimate is analytic. This part is outside the Lean proof.
+The [independent specification](lean/Challenge.lean) has 27 proof obligations. The [solution](lean/Solution.lean) and its imports contain no placeholders. The [statement map](formalization.yaml) also lists 198 supporting theorems. In particular, Lean verifies all six rows of the table and two separate calculations of the limiting extrema. One uses 131 intervals and the other uses Hermite interpolation on 173 intervals. The [Python programs](computations/README.md) supply independent checks, including 17 finite examples.
 
 ## Original problem and related records
 

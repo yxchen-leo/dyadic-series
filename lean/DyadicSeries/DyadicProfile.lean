@@ -294,8 +294,6 @@ lemma error_bound {s : ℕ} (hs : 1 ≤ s) : series s - B s ≤ 1024 / s := by
 
 /-! ## The sharp uniform additive constant. -/
 
-def offset (s : ℕ) : ℝ := series s - log s / log 2
-
 lemma compare {s : ℕ} (hs : 1 ≤ s) :
     F s < offset s ∧ offset s ≤ F s + 1032/s := by
   have hp : (0:ℝ) < s := by exact_mod_cast (show 0 < s by omega)

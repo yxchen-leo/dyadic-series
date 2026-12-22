@@ -1,9 +1,7 @@
-PASS tectonic DyadicSeries.pdf (124347 bytes)
-No missing characters, overfull boxes or unresolved references in final log.
-PASS tectonic DyadicSeries.pdf (124347 bytes)
+PASS tectonic DyadicSeries.pdf (125220 bytes)
 No missing characters, overfull boxes or unresolved references in final log.
 PASS rebuilt the manuscript from a fresh ZIP extraction
-ZIP DyadicSeries-arXiv.zip 35 files SHA256 ae601299b74660518c226e93e7886587cfe9c8818a5f979ee27147811956580d
+ZIP DyadicSeries-arXiv.zip 69 files SHA256 609e06b0a3b274ce81ebb84351e10f0ebd12ff01d83ef120c6e350fc09b8330c
 
 Layout check using Poppler
 US Letter, 10 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
@@ -12,9 +10,9 @@ US Letter, 10 pages, 144 dpi. Ink margins in mm (left, right, top, bottom).
 03  31.04  30.87  28.58  37.22
 04  31.22  30.87  28.58  37.04
 05  31.22  30.69  28.58  48.68
-06  31.22  30.87  28.58  37.75
-07  31.04  30.69  28.58  38.10
-08  31.22  30.69  28.58  43.74
-09  31.04  30.69  28.58  42.16
-10  31.04  30.69  28.58  128.94
+06  31.22  30.69  28.58  46.92
+07  31.04  30.69  28.58  32.46
+08  31.04  30.69  28.58  38.98
+09  31.04  30.69  28.58  38.81
+10  31.04  30.69  28.58  103.72
 All page margins passed, including the running heads and page numbers.

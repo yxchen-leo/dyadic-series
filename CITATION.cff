@@ -8,9 +8,11 @@ authors:
 - family-names: Chen
   given-names: Yanxi
 type: software
-version: 1.1.0
-abstract: The best additive constant in a logarithmic lower bound for a dyadic product series, the strict
-  margin, the two limiting extrema and the oscillating first correction.
+version: 1.2.0
+abstract: We determine the sharp additive constant and the full interval of limit points of the offset
+  in a dyadic product series. We give a periodic first correction and a uniform error bound of 633 divided
+  by the square of the exponent. Two independent calculations in Lean enclose the extrema of the leading
+  profile.
 keywords:
 - infinite products
 - dyadic series
@@ -24,8 +26,8 @@ preferred-citation:
   - family-names: Chen
     given-names: Yanxi
   year: 2026
-  notes: Manuscript revised 20 December 2026, version 1.1.0. All rights reserved.
-  url: https://github.com/yxchen-leo/dyadic-series/blob/v1.1.0/output/pdf/DyadicSeries.pdf
+  notes: Manuscript revised 22 December 2026, version 1.2.0. All rights reserved.
+  url: https://github.com/yxchen-leo/dyadic-series/blob/v1.2.0/output/pdf/DyadicSeries.pdf
 license: Apache-2.0
 repository-code: https://github.com/yxchen-leo/dyadic-series
-date-released: '2026-12-20'
+date-released: '2026-12-22'

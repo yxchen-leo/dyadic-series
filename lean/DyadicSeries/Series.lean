@@ -1,6 +1,6 @@
 module
 
-public import Mathlib
+public import DyadicSeries.ProfileSpec
 
 -- Reorganized for Lean 4.35.0. See NOTICE for sources and credits.
 
@@ -18,12 +18,6 @@ ten certified intervals. No external calculation is required.
 noncomputable section
 open Finset Real
 namespace MO94143
-/-- The factor missing from the product at index l. -/
-def defect (s l : ℕ) : ℝ := (1 - (2 : ℝ)⁻¹ ^ l)^s
-
-def term (s k : ℕ) : ℝ := ∏ l ∈ Icc 1 k, (1 - defect s l)
-
-def series (s : ℕ) : ℝ := ∑' k, term s k
 
 lemma defect_unit (s l : ℕ) : 0 ≤ defect s l ∧ defect s l ≤ 1 := by
   have h₁ : (2 : ℝ)⁻¹ ^ l ≤ 1 := pow_le_one₀ (by norm_num) (by norm_num)
