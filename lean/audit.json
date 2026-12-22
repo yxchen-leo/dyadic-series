@@ -7,15 +7,15 @@
       ]
     },
     {
-      "module": "DyadicSeries.Series",
+      "module": "DyadicSeries.ProfileSpec",
       "imports": [
         "Mathlib"
       ]
     },
     {
-      "module": "DyadicSeries.ProfileSpec",
+      "module": "DyadicSeries.Series",
       "imports": [
-        "Mathlib"
+        "DyadicSeries.ProfileSpec"
       ]
     },
     {
@@ -53,9 +53,242 @@
       ]
     },
     {
+      "module": "DyadicSeries.DyMoment",
+      "imports": [
+        "DyadicSeries.ProfileSpec",
+        "Mathlib.Analysis.SpecialFunctions.Gamma.Basic",
+        "Mathlib.Topology.Algebra.InfiniteSum.NatInt",
+        "Mathlib.Tactic.FieldSimp",
+        "Mathlib.Tactic.Linarith",
+        "Mathlib.Tactic.Positivity",
+        "Mathlib.Tactic.Ring"
+      ]
+    },
+    {
+      "module": "DyadicSeries.DyProduct",
+      "imports": [
+        "DyadicSeries.DyMoment",
+        "Mathlib.Analysis.Normed.Module.MultipliableUniformlyOn",
+        "Mathlib.Tactic.FunProp"
+      ]
+    },
+    {
+      "module": "DyadicSeries.DySingle",
+      "imports": [
+        "DyadicSeries.DyMoment",
+        "Mathlib.Analysis.Calculus.MeanValue",
+        "Mathlib.Analysis.SpecialFunctions.Log.Deriv"
+      ]
+    },
+    {
+      "module": "DyadicSeries.DyCoefficient",
+      "imports": [
+        "DyadicSeries",
+        "DyadicSeries.DySingle",
+        "DyadicSeries.DyProduct"
+      ]
+    },
+    {
+      "module": "DyadicSeries.DyReplace",
+      "imports": [
+        "DyadicSeries.DyCoefficient"
+      ]
+    },
+    {
+      "module": "DyadicSeries.DyPrefix",
+      "imports": [
+        "DyadicSeries.DyReplace"
+      ]
+    },
+    {
+      "module": "DyadicSeries.DySmall",
+      "imports": [
+        "DyadicSeries.DyPrefix"
+      ]
+    },
+    {
+      "module": "DyadicSeries.DyLarge",
+      "imports": [
+        "DyadicSeries.DySmall"
+      ]
+    },
+    {
+      "module": "DyadicSeries.DyCut",
+      "imports": [
+        "DyadicSeries.DyLarge"
+      ]
+    },
+    {
+      "module": "DyadicSeries.DySegment",
+      "imports": [
+        "DyadicSeries.DyCut"
+      ]
+    },
+    {
+      "module": "DyadicSeries.DyCalc",
+      "imports": [
+        "DyadicSeries.DySegment"
+      ]
+    },
+    {
+      "module": "DyadicSeries.DyValues",
+      "imports": [
+        "DyadicSeries.DyCalc"
+      ]
+    },
+    {
+      "module": "DyadicSeries.DyLimits",
+      "imports": [
+        "DyadicSeries.DyValues"
+      ]
+    },
+    {
+      "module": "DyadicSeries.DyProfile",
+      "imports": [
+        "DyadicSeries.DySegment"
+      ]
+    },
+    {
+      "module": "DyadicSeries.DyTruncate",
+      "imports": [
+        "DyadicSeries.DyProfile",
+        "Mathlib.Analysis.Complex.ExponentialBounds"
+      ]
+    },
+    {
+      "module": "DyadicSeries.DyAccuracy",
+      "imports": [
+        "DyadicSeries.DyTruncate"
+      ]
+    },
+    {
+      "module": "DyadicSeries.DyBell",
+      "imports": [
+        "DyadicSeries.DyAccuracy",
+        "Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas",
+        "Mathlib.Analysis.SpecialFunctions.ExpDeriv",
+        "Mathlib.Tactic.IntervalCases"
+      ]
+    },
+    {
+      "module": "DyadicSeries.DyLeaf",
+      "imports": [
+        "DyadicSeries.DyBell"
+      ]
+    },
+    {
+      "module": "DyadicSeries.DyFourth",
+      "imports": [
+        "DyadicSeries.DyLeaf",
+        "Mathlib.Analysis.Calculus.IteratedDeriv.WithinZpow",
+        "Mathlib.Analysis.SpecialFunctions.Log.Deriv"
+      ]
+    },
+    {
+      "module": "DyadicSeries.DyTable",
+      "imports": [
+        "DyadicSeries.DyLimits",
+        "DyadicSeries.DyAccuracy"
+      ]
+    },
+    {
+      "module": "DyadicSeries.DyTest",
+      "imports": [
+        "DyadicSeries.DyTable"
+      ]
+    },
+    {
+      "module": "DyadicSeries.DyRows",
+      "imports": [
+        "DyadicSeries.DyTest"
+      ]
+    },
+    {
+      "module": "DyadicSeries.DyRolle",
+      "imports": [
+        "DyadicSeries.DyFourth",
+        "Mathlib.Analysis.Calculus.LocalExtr.Rolle"
+      ]
+    },
+    {
+      "module": "DyadicSeries.DyQuartic",
+      "imports": [
+        "DyadicSeries.DyRolle"
+      ]
+    },
+    {
+      "module": "DyadicSeries.DyHermite",
+      "imports": [
+        "DyadicSeries.DyQuartic"
+      ]
+    },
+    {
+      "module": "DyadicSeries.DyBernstein",
+      "imports": [
+        "DyadicSeries.DyHermite"
+      ]
+    },
+    {
+      "module": "DyadicSeries.DyJet",
+      "imports": [
+        "DyadicSeries.DyBernstein",
+        "DyadicSeries.DyRows"
+      ]
+    },
+    {
+      "module": "DyadicSeries.DyEnclose",
+      "imports": [
+        "DyadicSeries.DyJet"
+      ]
+    },
+    {
+      "module": "DyadicSeries.DyCover",
+      "imports": [
+        "DyadicSeries.DyEnclose"
+      ]
+    },
+    {
+      "module": "DyadicSeries.DyPoints",
+      "imports": [
+        "DyadicSeries.DyCover"
+      ]
+    },
+    {
+      "module": "DyadicSeries.DyOccupancy",
+      "imports": [
+        "DyadicSeries.DyCoefficient",
+        "Mathlib.Probability.Independence.Basic",
+        "Mathlib.MeasureTheory.Integral.DominatedConvergence"
+      ]
+    },
+    {
+      "module": "DyadicSeries.DyLaws",
+      "imports": [
+        "DyadicSeries.DyOccupancy",
+        "Mathlib.Probability.Distributions.Poisson.Basic",
+        "Mathlib.Probability.Distributions.Binomial",
+        "Mathlib.Probability.HasLaw"
+      ]
+    },
+    {
+      "module": "DyadicSeries.DyDependence",
+      "imports": [
+        "DyadicSeries.DyLaws"
+      ]
+    },
+    {
+      "module": "DyadicSeries.DyComparison",
+      "imports": [
+        "DyadicSeries.DyLarge"
+      ]
+    },
+    {
       "module": "Solution",
       "imports": [
-        "DyadicSeries"
+        "DyadicSeries",
+        "DyadicSeries.DyPoints",
+        "DyadicSeries.DyDependence",
+        "DyadicSeries.DyComparison"
       ]
     }
   ],
@@ -89,6 +322,174 @@
     "MO94143.Dyadic.profile_gap",
     "MO94143.Dyadic.cluster_interval",
     "MO94143.Dyadic.infimum_formula",
-    "MO94143.Dyadic.unit_example"
+    "MO94143.Dyadic.unit_example",
+    "MO94143.Dyadic.Correction.grid_pos",
+    "MO94143.Dyadic.Correction.grid_up",
+    "MO94143.Dyadic.Correction.grid_down",
+    "MO94143.Dyadic.Correction.grid_step",
+    "MO94143.Dyadic.Correction.band_disjoint",
+    "MO94143.Dyadic.Correction.kernel_integral",
+    "MO94143.Dyadic.Correction.band_lower",
+    "MO94143.Dyadic.Correction.moment_finite",
+    "MO94143.Dyadic.Correction.moment_grid",
+    "MO94143.Dyadic.Correction.grow_pos",
+    "MO94143.Dyadic.Correction.shrink_pos",
+    "MO94143.Dyadic.Correction.moment_pos",
+    "MO94143.Dyadic.Correction.moment_along",
+    "MO94143.Dyadic.Correction.moment_grow",
+    "MO94143.Dyadic.Correction.moment_shrink",
+    "MO94143.Dyadic.Correction.split_grid",
+    "MO94143.Dyadic.Correction.dyadic_exp_bound",
+    "MO94143.Dyadic.Correction.dyadic_exp",
+    "MO94143.Dyadic.Correction.Q_converges",
+    "MO94143.Dyadic.Correction.Q_positive",
+    "MO94143.Dyadic.Correction.Q_le_one",
+    "MO94143.Dyadic.Correction.Q_double",
+    "MO94143.Dyadic.Correction.Q_le_arg",
+    "MO94143.Dyadic.Correction.Q_tail",
+    "MO94143.Dyadic.Correction.Q_error",
+    "MO94143.Dyadic.Correction.Q_continuous",
+    "MO94143.Dyadic.Correction.Q_at",
+    "MO94143.Dyadic.Correction.log_cubic",
+    "MO94143.Dyadic.Correction.exp_remainder",
+    "MO94143.Dyadic.Correction.excess_bounds",
+    "MO94143.Dyadic.Correction.delta_exp",
+    "MO94143.Dyadic.Correction.single_approximation",
+    "MO94143.Dyadic.Correction.basis_pos",
+    "MO94143.Dyadic.Correction.basis_bound",
+    "MO94143.Dyadic.Correction.G_summable",
+    "MO94143.Dyadic.Correction.G_pos",
+    "MO94143.Dyadic.Correction.G_periodic",
+    "MO94143.Dyadic.Correction.G_doubling",
+    "MO94143.Dyadic.Correction.G_formula",
+    "MO94143.Dyadic.Correction.G_split",
+    "MO94143.Dyadic.Correction.basis_at",
+    "MO94143.Dyadic.Correction.basis_local",
+    "MO94143.Dyadic.Correction.G_continuous",
+    "MO94143.Dyadic.Correction.shrink_le",
+    "MO94143.Dyadic.Correction.shrink_ratio",
+    "MO94143.Dyadic.Correction.delta_step",
+    "MO94143.Dyadic.Correction.single_step",
+    "MO94143.Dyadic.Correction.effect_bounds",
+    "MO94143.Dyadic.Correction.effect_sum",
+    "MO94143.Dyadic.Correction.residual_step",
+    "MO94143.Dyadic.Correction.residual_limit",
+    "MO94143.Dyadic.Correction.Q_prefix",
+    "MO94143.Dyadic.Correction.prefix_step",
+    "MO94143.Dyadic.Correction.prefix_error",
+    "MO94143.Dyadic.Correction.product_error",
+    "MO94143.Dyadic.Correction.cost_sum",
+    "MO94143.Dyadic.Correction.error_algebra",
+    "MO94143.Dyadic.Correction.error_one",
+    "MO94143.Dyadic.Correction.small_scales",
+    "MO94143.Dyadic.Correction.grow_ge",
+    "MO94143.Dyadic.Correction.large_basis",
+    "MO94143.Dyadic.Correction.large_loss",
+    "MO94143.Dyadic.Correction.scaled_error",
+    "MO94143.Dyadic.Correction.expansion",
+    "MO94143.Dyadic.Correction.low_tail",
+    "MO94143.Dyadic.Correction.high_product",
+    "MO94143.Dyadic.Correction.high_tail",
+    "MO94143.Dyadic.Correction.grow_succ",
+    "MO94143.Dyadic.Correction.tail_step",
+    "MO94143.Dyadic.Correction.segment_exact",
+    "MO94143.Dyadic.Correction.segment_nonneg",
+    "MO94143.Dyadic.Correction.truncation",
+    "MO94143.Dyadic.Correction.run_valid",
+    "MO94143.Dyadic.Correction.run_same",
+    "MO94143.Dyadic.Correction.box_valid",
+    "MO94143.Dyadic.Correction.box_one",
+    "MO94143.Dyadic.Correction.box_other",
+    "MO94143.Dyadic.Correction.first_value",
+    "MO94143.Dyadic.Correction.second_value",
+    "MO94143.Dyadic.Correction.G_separated",
+    "MO94143.Dyadic.Correction.slope_bound",
+    "MO94143.Dyadic.Correction.slope_limit",
+    "MO94143.Dyadic.Correction.power_limit",
+    "MO94143.Dyadic.Correction.geometric_error",
+    "MO94143.Dyadic.Correction.quadratic_error",
+    "MO94143.Dyadic.Correction.boundary_limit",
+    "MO94143.Dyadic.Correction.smaller_products",
+    "MO94143.Dyadic.Correction.larger_sum",
+    "MO94143.Dyadic.Correction.boundary_step",
+    "MO94143.Dyadic.Correction.H_terms",
+    "MO94143.Dyadic.Correction.B_prefix",
+    "MO94143.Dyadic.Correction.P_step_bound",
+    "MO94143.Dyadic.Correction.shifted_bound",
+    "MO94143.Dyadic.Correction.finite_tail",
+    "MO94143.Dyadic.Correction.top_exponential",
+    "MO94143.Dyadic.Correction.loss_majorant",
+    "MO94143.Dyadic.Correction.loss_tiny",
+    "MO94143.Dyadic.Correction.F_doubled",
+    "MO94143.Dyadic.Correction.H_error",
+    "MO94143.Dyadic.Correction.bell_product",
+    "MO94143.Dyadic.Correction.partial_nonneg",
+    "MO94143.Dyadic.Correction.partial_le",
+    "MO94143.Dyadic.Correction.bell_step",
+    "MO94143.Dyadic.Correction.bell_four",
+    "MO94143.Dyadic.Correction.leaf_bound",
+    "MO94143.Dyadic.Correction.qterm_succ",
+    "MO94143.Dyadic.Correction.qterm_smooth",
+    "MO94143.Dyadic.Correction.qterm_bound",
+    "MO94143.Dyadic.Correction.product_four",
+    "MO94143.Dyadic.Correction.log_four",
+    "MO94143.Dyadic.Correction.log2_four",
+    "MO94143.Dyadic.Correction.core_smooth",
+    "MO94143.Dyadic.Correction.core_four",
+    "MO94143.Dyadic.Correction.H_four",
+    "MO94143.Dyadic.Correction.term_cap",
+    "MO94143.Dyadic.Correction.series_cap",
+    "MO94143.Dyadic.Correction.sample_error",
+    "MO94143.Dyadic.Correction.square_value",
+    "MO94143.Dyadic.Correction.prefix_value",
+    "MO94143.Dyadic.Correction.estimate_row",
+    "MO94143.Dyadic.Correction.check_8",
+    "MO94143.Dyadic.Correction.check_32",
+    "MO94143.Dyadic.Correction.check_512",
+    "MO94143.Dyadic.Correction.check_2048",
+    "MO94143.Dyadic.Correction.check_96",
+    "MO94143.Dyadic.Correction.check_384",
+    "MO94143.Dyadic.Correction.between_zeros",
+    "MO94143.Dyadic.Correction.rolle_four",
+    "MO94143.Dyadic.Correction.poly_derivative",
+    "MO94143.Dyadic.Correction.poly_four",
+    "MO94143.Dyadic.Correction.bridge_four",
+    "MO94143.Dyadic.Correction.bridge_smooth",
+    "MO94143.Dyadic.Correction.bridge_ends",
+    "MO94143.Dyadic.Correction.bridge_delta",
+    "MO94143.Dyadic.Correction.hermite_remainder",
+    "MO94143.Dyadic.Correction.squared_gap",
+    "MO94143.Dyadic.Correction.hermite_error",
+    "MO94143.Dyadic.Correction.bernstein_identity",
+    "MO94143.Dyadic.Correction.bernstein_bounds",
+    "MO94143.Dyadic.Correction.H_smooth",
+    "MO94143.Dyadic.Correction.interpolation_test",
+    "MO94143.Dyadic.Correction.cut_succ",
+    "MO94143.Dyadic.Correction.qterm_deriv",
+    "MO94143.Dyadic.Correction.cut_deriv",
+    "MO94143.Dyadic.Correction.H_deriv",
+    "MO94143.Dyadic.Correction.jet_scale",
+    "MO94143.Dyadic.Correction.jet_exp",
+    "MO94143.Dyadic.Correction.jet_run",
+    "MO94143.Dyadic.Correction.endpoint_values",
+    "MO94143.Dyadic.Correction.width_error",
+    "MO94143.Dyadic.Correction.within_box",
+    "MO94143.Dyadic.Correction.coefficient_test",
+    "MO94143.Dyadic.Correction.accept_sound",
+    "MO94143.Dyadic.Correction.subdivision_size",
+    "MO94143.Dyadic.Correction.subdivision_ok",
+    "MO94143.Dyadic.Correction.coordinate_error",
+    "MO94143.Dyadic.Correction.probe_sound",
+    "MO94143.Dyadic.Correction.probe_tests",
+    "MO94143.Dyadic.Correction.occupied_iff",
+    "MO94143.Dyadic.Correction.occupied_meas",
+    "MO94143.Dyadic.Correction.occupied_prob",
+    "MO94143.Dyadic.Correction.first_index",
+    "MO94143.Dyadic.Correction.empty_ae",
+    "MO94143.Dyadic.Correction.first_expectation",
+    "MO94143.Dyadic.Correction.poisson_tail",
+    "MO94143.Dyadic.Correction.binomial_tail",
+    "MO94143.Dyadic.Correction.first_law",
+    "MO94143.Dyadic.Correction.full_cell"
   ]
 }

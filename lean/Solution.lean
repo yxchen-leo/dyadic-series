@@ -1,6 +1,9 @@
 module
 
 public import DyadicSeries
+public import DyadicSeries.DyPoints
+public import DyadicSeries.DyDependence
+public import DyadicSeries.DyComparison
 
 /-!
 # Solution for the paper
