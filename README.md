@@ -30,7 +30,7 @@ The [independent specification](lean/Challenge.lean) has 27 proof obligations. T
 
 The [MathOverflow question](https://mathoverflow.net/questions/94143/useful-lower-bound-on-an-infinite-sum) asks for useful lower bounds for arbitrary integers. The [Left to Solve statement](https://github.com/lefttosolve2/open-math-agents/blob/37f96a4f7249374ead37e516187574b024a998bd/statements/mo-94143.lean#L19) asks for an identity and summability only at $s=1$. The latter is proved separately in `DyadicSeriesClaim.catalogueExample`. It places no constraint on any other exponent. See the [discussion of the discrepancy](https://github.com/lefttosolve2/open-math-agents/issues/162214).
 
-[Palomar v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000033&version=1) records four statements at an earlier commit. For any later version, check the [public entry](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000033) against its source commit and theorem list.
+[Palomar v2](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000033&version=2) records 27 statements at [commit `69b9f897`](https://github.com/yxchen-leo/dyadic-series/tree/69b9f897b959ec947283026964d0e8c249cfefe3). Their names match the [comparison list](lean/comparator.json) in this repository. [Palomar v1](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000033&version=1) records four statements at an earlier commit. See the [public entry](https://palomar-registry.org/entry?id=PALOMAR-2026-12-19-000033) for the current record.
 
 ## Reproduce the results
 
